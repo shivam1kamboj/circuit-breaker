@@ -1,0 +1,29 @@
+Step 4 service experiment: cost estimate for one full run (PREPARED, NOT RUN)
+assumes traffic 60 min, whole run ~2.5 h, region us-east-2
+prices from AWS pricing pages, 2026-11-21 (us-east-1 example rates; see aws/step4_service.py)
+
+if this is the account's only trail
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (1st copy free)            $0.0000
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.0128   (~10,904 mgmt events, ~710 data events)
+
+if another trail already logs management events (2nd copy is paid)
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (paid 2nd copy)            $0.2181
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.2309   (~10,904 mgmt events, ~710 data events)
+
+Target: well under $5. Free-tier credits cover it.

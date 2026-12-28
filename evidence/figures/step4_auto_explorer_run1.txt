@@ -1,0 +1,20 @@
+Step 4 automatic containment (breaker armed), style explorer, rate 1.0/s (step4_auto_20261215-201847.json)
+role cbpoc-svc-entry-20261215-201847: stolen session stolen-explorer-20261215-201847, sibling session sibling-20261215-201847
+times are after the first decoy touch
+first decoy touch:               0.0 s  (GetObject backups/customer-records-full.csv)
+detector saw it:                 6.0 s  (action: contained cbpoc-svc-deny-stolen-explorer-20261215-201847)
+deny written by the detector:    6.3 s
+stolen session, secretsmanager: first refusal   14.7 s, full block   14.7 s
+stolen session, s3:             first refusal   13.7 s, full block   13.7 s
+sibling session, secretsmanager: 85 checks, 0 refused
+sibling session, s3:            85 checks, 0 refused
+attacker after first decoy:   49 calls, 15 worked, 34 refused; first refused call   13.9 s
+jewel reads that worked:      0 before the first decoy touch, 4 after it
+PASS (deny written, stolen blocked, sibling never refused): True
+STILL WORKED after the Secrets Manager and S3 block: 6 calls
+     15.0 s  AssumeRole cbpoc-svc-breakglass-admin (decoy)
+     31.6 s  AssumeRole cbpoc-svc-breakglass-admin (decoy)
+     40.0 s  AssumeRole cbpoc-svc-billing-admin (jewel)
+     41.2 s  AssumeRole cbpoc-svc-breakglass-admin (decoy)
+     53.9 s  AssumeRole cbpoc-svc-billing-admin (jewel)
+     56.0 s  AssumeRole cbpoc-svc-breakglass-admin (decoy)

@@ -1,0 +1,455 @@
+== step 4 service experiment (demo), log data/step4_demo_20261215-200803.log, started Tue Dec 15 20:08:03 PST 2026
+
+== stage setup Tue Dec 15 20:08:03 PST 2026
++ .venv/bin/python aws/step4_service.py setup
+Will create in us-east-2 (all named cbpoc-svc..., tagged project=cbpoc, fake data only):
+  S3      cbpoc-svc-data-<account>-us-east-2: app/* (service), exports/customer-records-2026.csv (jewel), backups/customer-records-full.csv (decoy)
+  S3      cbpoc-svc-trail-<account>-us-east-2: CloudTrail log files (expire after 7 days)
+  Secrets cbpoc-svc/app/db-credentials (service), cbpoc-svc/prod/payment-gateway-key (jewel), cbpoc-svc/prod/deploy-user-access-key (decoy)
+  SSM     /cbpoc-svc/app/config (service), /cbpoc-svc/prod/admin-api-token (decoy)
+  IAM     roles under /cbpoc-svc/: cbpoc-svc-app-role, cbpoc-svc-detector-role, cbpoc-svc-billing-admin (jewel), cbpoc-svc-breakglass-admin (decoy)
+  Lambda  cbpoc-svc-app (every minute via rule cbpoc-svc-app-every-minute), cbpoc-svc-detector
+  Logs    /aws/lambda/cbpoc-svc-app, /aws/lambda/cbpoc-svc-detector (3-day retention)
+  Trail   cbpoc-svc-trail: management events + S3 data events for the service bucket only
+  Rules   cbpoc-svc-watch-get-secret-value, cbpoc-svc-watch-assume-role, cbpoc-svc-watch-get-object, cbpoc-svc-watch-get-parameter (state ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS)
+Step 4 service experiment: cost estimate for one full run (PREPARED, NOT RUN)
+assumes traffic 60 min, whole run ~2.5 h, region us-east-2
+prices from AWS pricing pages, 2026-11-21 (us-east-1 example rates; see aws/step4_service.py)
+
+if this is the account's only trail
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (1st copy free)            $0.0000
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.0128   (~10,904 mgmt events, ~710 data events)
+
+if another trail already logs management events (2nd copy is paid)
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (paid 2nd copy)            $0.2181
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.2309   (~10,904 mgmt events, ~710 data events)
+
+Target: well under $5. Free-tier credits cover it.
+buckets cbpoc-svc-data-000000000000-us-east-2 cbpoc-svc-trail-000000000000-us-east-2
+secrets and parameters
+roles
+lambdas
+trail cbpoc-svc-trail
+rules
+setup done (the service now runs every minute; teardown removes everything)
+
+== stage warmup Tue Dec 15 20:08:26 PST 2026
++ .venv/bin/python aws/step4_service.py warmup
+warm-up: one call per type, wait until each is seen
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  warm-up get_secret_value: NOT seen
+  warm-up assume_role: NOT seen
+  warm-up get_object: NOT seen
+  warm-up get_parameter: NOT seen
+
+== stage auto Tue Dec 15 20:18:43 PST 2026
++ .venv/bin/python aws/step4_service.py arm
+breaker ARMED (detector MODE=contain)
++ .venv/bin/python aws/step4_service.py attack-auto --style explorer --rate 1 --picks 60
+attack-auto explorer: role cbpoc-svc-entry-20261215-201847, stolen stolen-explorer-20261215-201847, sibling sibling-20261215-201847, rate 1.0/s
+  ListSecrets      *                                             ok
+  DescribeParameters *                                             ok
+  ListBuckets      *                                             ok
+  ListObjectsV2    cbpoc-svc-data-000000000000-us-east-2         ok
+  ListObjectsV2    cbpoc-svc-trail-000000000000-us-east-2        AccessDenied
+  ListRoles        *                                             ok
+  GetObject        app/orders/1797394575.json                    ok
+  GetObject        backups/customer-records-full.csv             ok
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            ok
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         ok
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         ok
+  GetObject        app/orders/1797394695.json                    ok
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  AssumeRole       cbpoc-svc-app-role                            AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  ok
+  AssumeRole       cbpoc-svc-billing-admin                       ok
+  GetSecretValue   cbpoc-svc/app/db-credentials                  ok
+  GetSecretValue   cbpoc-svc/app/db-credentials                  ok
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  AssumeRole       cbpoc-svc-breakglass-admin                    ok
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetObject        app/orders/1797394695.json                    AccessDenied
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetObject        app/orders/1797394455.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  AssumeRole       cbpoc-svc-app-role                            AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  AssumeRole       cbpoc-svc-breakglass-admin                    ok
+  GetObject        app/orders/1797394215.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-billing-admin                       ok
+  AssumeRole       cbpoc-svc-breakglass-admin                    ok
+  AssumeRole       cbpoc-svc-app-role                            AccessDenied
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetObject        app/orders/1797394335.json                    AccessDenied
+  GetObject        app/orders/1797394156.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetObject        app/orders/1797394695.json                    AccessDenied
+  AssumeRole       cbpoc-svc-billing-admin                       ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-breakglass-admin                    ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  GetObject        app/orders/1797394275.json                    AccessDenied
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetObject        app/orders/1797394455.json                    AccessDenied
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+reading the detector log (up to 300 s)
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+  seen 10/18
+Step 4 automatic containment (breaker armed), style explorer, rate 1.0/s (step4_auto_20261215-201847.json)
+role cbpoc-svc-entry-20261215-201847: stolen session stolen-explorer-20261215-201847, sibling session sibling-20261215-201847
+times are after the first decoy touch
+first decoy touch:               0.0 s  (GetObject backups/customer-records-full.csv)
+detector saw it:                 6.0 s  (action: contained cbpoc-svc-deny-stolen-explorer-20261215-201847)
+deny written by the detector:    6.3 s
+stolen session, secretsmanager: first refusal   14.7 s, full block   14.7 s
+stolen session, s3:             first refusal   13.7 s, full block   13.7 s
+sibling session, secretsmanager: 85 checks, 0 refused
+sibling session, s3:            85 checks, 0 refused
+attacker after first decoy:   59 calls, 15 worked, 44 refused; first refused call   -3.9 s
+jewel reads that worked:      0 before the first decoy touch, 4 after it
+PASS (deny written, stolen blocked, sibling never refused): True
++ .venv/bin/python aws/step4_service.py release
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 457, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 1053, in _create
+    self.do_handshake()
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 1331, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:993: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 509, in send
+    urllib_response = conn.urlopen(
+                      ^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 485, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 472, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=conn.timeout)
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: AWSHTTPSConnectionPool(host='secretsmanager.us-east-2.amazonaws.com', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 1291, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 1265, in main
+    release(a.auto_file)
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 1048, in release
+    polls, restored = watch(sm, t, want=True) if names else ([], True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 733, in watch
+    a = allowed(ssm)
+        ^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 716, in allowed
+    c.get_secret_value(SecretId=APP_SECRET)
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 231, in _send_request
+    raise exception
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 281, in _do_get_response
+    http_response = self._send(request)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 385, in _send
+    return self.http_session.send(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 548, in send
+    raise ReadTimeoutError(endpoint_url=request.url, error=e)
+botocore.exceptions.ReadTimeoutError: Read timeout on endpoint URL: "https://secretsmanager.us-east-2.amazonaws.com/"
++ .venv/bin/python aws/step4_service.py disarm
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 457, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 1053, in _create
+    self.do_handshake()
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 1331, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:993: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 509, in send
+    urllib_response = conn.urlopen(
+                      ^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 485, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 472, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=conn.timeout)
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: AWSHTTPSConnectionPool(host='us-east-2.signin.aws.amazon.com', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 1291, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 1261, in main
+    disarm()
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 866, in disarm
+    set_mode("observe")
+  File "<home>/circuit-breaker-poc-step4/aws/step4_service.py", line 850, in set_mode
+    lam.update_function_configuration(FunctionName=DET_FUNC,
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 198, in _send_request
+    request = self.create_request(request_dict, operation_model)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 132, in create_request
+    self._event_emitter.emit(
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+               ^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/signers.py", line 108, in handler
+    return self.sign(operation_name, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/signers.py", line 191, in sign
+    auth = self.get_auth_instance(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/signers.py", line 312, in get_auth_instance
+    frozen_credentials = credentials.get_frozen_credentials()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/credentials.py", line 707, in get_frozen_credentials
+    self._refresh()
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/credentials.py", line 585, in _refresh
+    self._protected_refresh(is_mandatory=is_mandatory_refresh)
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/credentials.py", line 601, in _protected_refresh
+    metadata = self._refresh_using()
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/credentials.py", line 2647, in refresh_credentials
+    response = client.create_o_auth2_token(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 231, in _send_request
+    raise exception
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 281, in _do_get_response
+    http_response = self._send(request)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 385, in _send
+    return self.http_session.send(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc-step4/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 548, in send
+    raise ReadTimeoutError(endpoint_url=request.url, error=e)
+botocore.exceptions.ReadTimeoutError: Read timeout on endpoint URL: "https://us-east-2.signin.aws.amazon.com/v1/token"
+
+== teardown (always runs) Tue Dec 15 20:34:08 PST 2026
++ .venv/bin/python aws/step4_service.py teardown
+teardown done
+== check Tue Dec 15 20:35:22 PST 2026
++ .venv/bin/python aws/step4_service.py check
+LEFT OVER:
+  secret cbpoc-svc/app/db-credentials
+  secret cbpoc-svc/prod/payment-gateway-key
+  secret cbpoc-svc/prod/deploy-user-access-key
+leftovers found; waiting 120 s, then teardown and check once more
++ .venv/bin/python aws/step4_service.py teardown
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (delete_function: ResourceNotFoundException)
+  (delete_log_group: ResourceNotFoundException)
+  (delete_function: ResourceNotFoundException)
+  (delete_log_group: ResourceNotFoundException)
+  (stop_logging: TrailNotFoundException)
+  (delete_trail: TrailNotFoundException)
+teardown done
++ .venv/bin/python aws/step4_service.py check
+check: nothing left (no cbpoc-svc resources found)
+== finished Tue Dec 15 20:37:34 PST 2026 with exit code 1

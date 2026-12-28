@@ -1,0 +1,333 @@
+== step 4 service experiment (demo), log data/step4_demo_20261217-171511.log, started Thu Dec 17 17:15:11 PST 2026
+
+== stage setup Thu Dec 17 17:15:11 PST 2026
++ .venv/bin/python aws/step4_service.py setup
+Will create in us-east-2 (all named cbpoc-svc..., tagged project=cbpoc, fake data only):
+  S3      cbpoc-svc-data-<account>-us-east-2: app/* (service), exports/customer-records-2026.csv (jewel), backups/customer-records-full.csv (decoy)
+  S3      cbpoc-svc-trail-<account>-us-east-2: CloudTrail log files (expire after 7 days)
+  Secrets cbpoc-svc/app/db-credentials (service), cbpoc-svc/prod/payment-gateway-key (jewel), cbpoc-svc/prod/deploy-user-access-key (decoy)
+  SSM     /cbpoc-svc/app/config (service), /cbpoc-svc/prod/admin-api-token (decoy)
+  IAM     roles under /cbpoc-svc/: cbpoc-svc-app-role, cbpoc-svc-detector-role, cbpoc-svc-billing-admin (jewel), cbpoc-svc-breakglass-admin (decoy)
+  Lambda  cbpoc-svc-app (every minute via rule cbpoc-svc-app-every-minute), cbpoc-svc-detector
+  Logs    /aws/lambda/cbpoc-svc-app, /aws/lambda/cbpoc-svc-detector (3-day retention)
+  Trail   cbpoc-svc-trail: management events + S3 data events for the service bucket only
+  Rules   cbpoc-svc-watch-get-secret-value, cbpoc-svc-watch-assume-role, cbpoc-svc-watch-get-object, cbpoc-svc-watch-get-parameter, cbpoc-svc-watch-hops (state ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS)
+  DynamoDB cbpoc-svc-hops (on demand): role hops seen, sessions contained
+Step 4 service experiment: cost estimate for one full run (PREPARED, NOT RUN)
+assumes traffic 60 min, whole run ~2.5 h, region us-east-2
+prices from AWS pricing pages, 2026-11-21 (us-east-1 example rates; see aws/step4_service.py)
+
+if this is the account's only trail
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (1st copy free)            $0.0000
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.0128   (~10,904 mgmt events, ~710 data events)
+
+if another trail already logs management events (2nd copy is paid)
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (paid 2nd copy)            $0.2181
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.2309   (~10,904 mgmt events, ~710 data events)
+
+Target: well under $5. Free-tier credits cover it.
+buckets cbpoc-svc-data-000000000000-us-east-2 cbpoc-svc-trail-000000000000-us-east-2
+secrets and parameters
+roles
+hop table cbpoc-svc-hops
+lambdas
+trail cbpoc-svc-trail
+rules
+setup done (the service now runs every minute; teardown removes everything)
+
+== stage warmup Thu Dec 17 17:15:55 PST 2026
++ .venv/bin/python aws/step4_service.py warmup
+warm-up: one call per type, wait until each is seen
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  warm-up get_secret_value: NOT seen
+  warm-up assume_role: NOT seen
+  warm-up get_object: NOT seen
+  warm-up get_parameter: NOT seen
+
+== stage auto Thu Dec 17 17:26:10 PST 2026
++ .venv/bin/python aws/step4_service.py arm
+breaker ARMED (detector MODE=contain)
++ .venv/bin/python aws/step4_service.py attack-auto --style explorer --rate 1 --picks 60 --no-source-identity
+attack-auto explorer: role cbpoc-svc-entry-20261217-172614, stolen stolen-explorer-20261217-172614, sibling sibling-20261217-172614, rate 1.0/s
+  ListSecrets      *                                             ok
+  DescribeParameters *                                             ok
+  ListBuckets      *                                             ok
+  ListObjectsV2    cbpoc-svc-data-000000000000-us-east-2         ok
+  ListObjectsV2    cbpoc-svc-trail-000000000000-us-east-2        AccessDenied
+  ListRoles        *                                             ok
+  GetObject        app/state.json                                ok
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         ok
+  GetSecretValue   cbpoc-svc/app/db-credentials                  ok
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               ok
+  GetObject        app/orders/1797556784.json                    ok
+  GetSecretValue   cbpoc-svc/app/db-credentials                  ok
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            ok
+  GetParameter     /cbpoc-svc/app/config                         ok
+  AssumeRole       cbpoc-svc-billing-admin                       ok
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException  (hop:cbpoc-svc-billing-admin)
+  GetObject        app/orders/1797556664.json                    AccessDenied
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  AssumeRole       cbpoc-svc-billing-admin                       ok
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException  (hop:cbpoc-svc-billing-admin)
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetObject        app/orders/1797556964.json                    AccessDenied
+  GetObject        app/orders/1797556664.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetObject        app/orders/1797556844.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  GetObject        app/orders/1797556784.json                    AccessDenied
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  AssumeRole       cbpoc-svc-app-role                            AccessDenied
+  GetParameter     /cbpoc-svc/prod/admin-api-token               ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-app-role                            AccessDenied
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  AssumeRole       cbpoc-svc-billing-admin                       ok
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException  (hop:cbpoc-svc-billing-admin)
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetObject        app/orders/1797556724.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetObject        backups/customer-records-full.csv             AccessDenied
+  AssumeRole       cbpoc-svc-billing-admin                       ok
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException  (hop:cbpoc-svc-billing-admin)
+  GetObject        app/orders/1797556844.json                    AccessDenied
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+Exception in thread Thread-1 (monitor):
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 457, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 1053, in _create
+    self.do_handshake()
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/ssl.py", line 1331, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:993: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 509, in send
+    urllib_response = conn.urlopen(
+                      ^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 485, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 472, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=conn.timeout)
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: AWSHTTPSConnectionPool(host='secretsmanager.us-east-2.amazonaws.com', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "<home>/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1160, in monitor
+    row.update({f"{g}_{k}": ok_call(f) for k, f in probes.items()})
+                            ^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1097, in ok_call
+    fn()
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1137, in <lambda>
+    return {"secretsmanager": lambda: sm.get_secret_value(SecretId=JEWEL_SECRET)}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 1076, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 231, in _send_request
+    raise exception
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 281, in _do_get_response
+    http_response = self._send(request)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 385, in _send
+    return self.http_session.send(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 548, in send
+    raise ReadTimeoutError(endpoint_url=request.url, error=e)
+botocore.exceptions.ReadTimeoutError: Read timeout on endpoint URL: "https://secretsmanager.us-east-2.amazonaws.com/"
+reading the detector log (up to 300 s)
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+  seen 11/19
+Step 4 automatic containment (breaker armed), style explorer, rate 1.0/s (step4_auto_20261217-172614.json)
+role cbpoc-svc-entry-20261217-172614: stolen session stolen-explorer-20261217-172614, sibling session sibling-20261217-172614
+times are after the first decoy touch
+first decoy touch:               0.0 s  (GetSecretValue cbpoc-svc/prod/deploy-user-access-key)
+detector saw it:                 1.9 s  (action: contained cbpoc-svc-deny-stolen-explorer-20261217-172614 (+1 hop sessions; trust deny 3 ids))
+deny written by the detector:    5.1 s
+stolen session, Secrets Manager: first refusal    9.3 s, full block    9.3 s
+stolen session, S3: first refusal   11.9 s, full block   11.9 s
+stolen session, STS (open a new session): first refusal n/a, full block n/a
+stolen session's role hop (billing-admin), Secrets Manager: first refusal   11.9 s, full block   11.9 s
+sibling session, Secrets Manager: 144 checks, 0 refused
+sibling session, S3: 144 checks, 0 refused
+sibling session, STS (open a new session): 144 checks, 0 refused
+sibling's role hop (billing-admin), Secrets Manager: 144 checks, 0 refused
+attacker after first decoy:   57 calls, 13 worked, 44 refused; first refused call   10.5 s
+jewel reads that worked:      0 before the first decoy touch, 1 after it (+4 switches onto the jewel role after it)
+PASS (deny written, attacker's reads blocked, sibling never refused): True
+STILL WORKED after the attacker's reads were blocked: 1 calls
+     37.7 s  GetParameter /cbpoc-svc/prod/admin-api-token (decoy, via stolen)
+role hops that still opened a session after the block: 3 (no source identity: each new session is chased through its AssumeRole record)
++ .venv/bin/python aws/step4_service.py release
+Step 4 automatic containment (breaker armed), style explorer, rate 1.0/s (step4_auto_20261217-172614.json)
+role cbpoc-svc-entry-20261217-172614: stolen session stolen-explorer-20261217-172614, sibling session sibling-20261217-172614
+times are after the first decoy touch
+first decoy touch:               0.0 s  (GetSecretValue cbpoc-svc/prod/deploy-user-access-key)
+detector saw it:                 1.9 s  (action: contained cbpoc-svc-deny-stolen-explorer-20261217-172614 (+1 hop sessions; trust deny 3 ids))
+deny written by the detector:    5.1 s
+stolen session, Secrets Manager: first refusal    9.3 s, full block    9.3 s
+stolen session, S3: first refusal   11.9 s, full block   11.9 s
+stolen session, STS (open a new session): first refusal n/a, full block n/a
+stolen session's role hop (billing-admin), Secrets Manager: first refusal   11.9 s, full block   11.9 s
+sibling session, Secrets Manager: 144 checks, 0 refused
+sibling session, S3: 144 checks, 0 refused
+sibling session, STS (open a new session): 144 checks, 0 refused
+sibling's role hop (billing-admin), Secrets Manager: 144 checks, 0 refused
+attacker after first decoy:   57 calls, 13 worked, 44 refused; first refused call   10.5 s
+jewel reads that worked:      0 before the first decoy touch, 1 after it (+4 switches onto the jewel role after it)
+PASS (deny written, attacker's reads blocked, sibling never refused): True
+STILL WORKED after the attacker's reads were blocked: 1 calls
+     37.7 s  GetParameter /cbpoc-svc/prod/admin-api-token (decoy, via stolen)
+role hops that still opened a session after the block: 3 (no source identity: each new session is chased through its AssumeRole record)
+undo (deny removed by the operator): first allowed    8.6 s, restored  342.1 s after removal (Secrets Manager check)
++ .venv/bin/python aws/step4_service.py disarm
+breaker disarmed (detector MODE=observe)
+
+== teardown (always runs) Thu Dec 17 17:44:35 PST 2026
++ .venv/bin/python aws/step4_service.py teardown
+teardown done
+== check Thu Dec 17 17:45:09 PST 2026
++ .venv/bin/python aws/step4_service.py check
+check: nothing left (no cbpoc-svc resources found)
+== finished Thu Dec 17 17:45:12 PST 2026 with exit code 0

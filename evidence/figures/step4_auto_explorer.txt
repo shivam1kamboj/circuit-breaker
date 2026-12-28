@@ -1,0 +1,19 @@
+Step 4 automatic containment (breaker armed), style explorer, rate 1.0/s (step4_auto_20261216-130712.json)
+role cbpoc-svc-entry-20261216-130712: stolen session stolen-explorer-20261216-130712, sibling session sibling-20261216-130712
+times are after the first decoy touch
+first decoy touch:               0.0 s  (GetParameter /cbpoc-svc/prod/admin-api-token)
+detector saw it:                 7.6 s  (action: contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops))
+deny written by the detector:    8.6 s
+stolen session, Secrets Manager: first refusal   16.1 s, full block   16.1 s
+stolen session, S3: first refusal   16.1 s, full block   16.1 s
+stolen session, STS (open a new session): first refusal  290.3 s, full block  290.3 s
+stolen session's role hop (billing-admin), Secrets Manager: first refusal   16.1 s, full block   16.1 s
+sibling session, Secrets Manager: 217 checks, 0 refused
+sibling session, S3: 217 checks, 0 refused
+sibling session, STS (open a new session): 217 checks, 0 refused
+sibling's role hop (billing-admin), Secrets Manager: 217 checks, 0 refused
+attacker after first decoy:   62 calls, 20 worked, 42 refused; first refused call   16.4 s
+jewel reads that worked:      0 before the first decoy touch, 11 after it
+PASS (deny written, attacker's reads blocked, sibling never refused): True
+role hops that still opened a session after the block: 10 (each new session carries the stolen source identity, so it is blocked too)
+undo (deny removed by the operator): first allowed   11.7 s, restored  126.2 s after removal (Secrets Manager check)

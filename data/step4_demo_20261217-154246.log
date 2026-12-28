@@ -1,0 +1,248 @@
+== step 4 service experiment (demo), log data/step4_demo_20261217-154246.log, started Thu Dec 17 15:42:46 PST 2026
+
+== stage setup Thu Dec 17 15:42:46 PST 2026
++ .venv/bin/python aws/step4_service.py setup
+Will create in us-east-2 (all named cbpoc-svc..., tagged project=cbpoc, fake data only):
+  S3      cbpoc-svc-data-<account>-us-east-2: app/* (service), exports/customer-records-2026.csv (jewel), backups/customer-records-full.csv (decoy)
+  S3      cbpoc-svc-trail-<account>-us-east-2: CloudTrail log files (expire after 7 days)
+  Secrets cbpoc-svc/app/db-credentials (service), cbpoc-svc/prod/payment-gateway-key (jewel), cbpoc-svc/prod/deploy-user-access-key (decoy)
+  SSM     /cbpoc-svc/app/config (service), /cbpoc-svc/prod/admin-api-token (decoy)
+  IAM     roles under /cbpoc-svc/: cbpoc-svc-app-role, cbpoc-svc-detector-role, cbpoc-svc-billing-admin (jewel), cbpoc-svc-breakglass-admin (decoy)
+  Lambda  cbpoc-svc-app (every minute via rule cbpoc-svc-app-every-minute), cbpoc-svc-detector
+  Logs    /aws/lambda/cbpoc-svc-app, /aws/lambda/cbpoc-svc-detector (3-day retention)
+  Trail   cbpoc-svc-trail: management events + S3 data events for the service bucket only
+  Rules   cbpoc-svc-watch-get-secret-value, cbpoc-svc-watch-assume-role, cbpoc-svc-watch-get-object, cbpoc-svc-watch-get-parameter, cbpoc-svc-watch-hops (state ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS)
+  DynamoDB cbpoc-svc-hops (on demand): role hops seen, sessions contained
+Step 4 service experiment: cost estimate for one full run (PREPARED, NOT RUN)
+assumes traffic 60 min, whole run ~2.5 h, region us-east-2
+prices from AWS pricing pages, 2026-11-21 (us-east-1 example rates; see aws/step4_service.py)
+
+if this is the account's only trail
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (1st copy free)            $0.0000
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.0128   (~10,904 mgmt events, ~710 data events)
+
+if another trail already logs management events (2nd copy is paid)
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (paid 2nd copy)            $0.2181
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.2309   (~10,904 mgmt events, ~710 data events)
+
+Target: well under $5. Free-tier credits cover it.
+buckets cbpoc-svc-data-000000000000-us-east-2 cbpoc-svc-trail-000000000000-us-east-2
+secrets and parameters
+roles
+hop table cbpoc-svc-hops
+lambdas
+trail cbpoc-svc-trail
+rules
+setup done (the service now runs every minute; teardown removes everything)
+
+== stage warmup Thu Dec 17 15:43:30 PST 2026
++ .venv/bin/python aws/step4_service.py warmup
+warm-up: one call per type, wait until each is seen
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  seen 0/4
+  warm-up get_secret_value: NOT seen
+  warm-up assume_role: NOT seen
+  warm-up get_object: NOT seen
+  warm-up get_parameter: NOT seen
+
+== stage auto Thu Dec 17 15:53:47 PST 2026
++ .venv/bin/python aws/step4_service.py arm
+breaker ARMED (detector MODE=contain)
++ .venv/bin/python aws/step4_service.py attack-auto --style explorer --rate 1 --picks 60 --no-source-identity
+attack-auto explorer: role cbpoc-svc-entry-20261217-155350, stolen stolen-explorer-20261217-155350, sibling sibling-20261217-155350, rate 1.0/s
+  ListSecrets      *                                             ok
+  DescribeParameters *                                             ok
+  ListBuckets      *                                             ok
+  ListObjectsV2    cbpoc-svc-data-000000000000-us-east-2         ok
+  ListObjectsV2    cbpoc-svc-trail-000000000000-us-east-2        AccessDenied
+  ListRoles        *                                             ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               ok
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         ok
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         ok
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  AssumeRole       cbpoc-svc-app-role                            AccessDenied
+  GetParameter     /cbpoc-svc/app/config                         ok
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            ok
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  ok
+  GetParameter     /cbpoc-svc/app/config                         ok
+  GetParameter     /cbpoc-svc/prod/admin-api-token               ok
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  GetObject        app/orders/1797551155.json                    AccessDenied
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetObject        app/state.json                                AccessDenied
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetObject        app/orders/1797551214.json                    AccessDenied
+  GetObject        app/orders/1797551515.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  GetObject        app/orders/1797551094.json                    AccessDenied
+  GetObject        app/orders/1797551094.json                    AccessDenied
+  GetObject        app/orders/1797551035.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetObject        app/orders/1797551094.json                    AccessDenied
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-billing-admin                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetObject        app/orders/1797551035.json                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/deploy-user-access-key         AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  GetParameter     /cbpoc-svc/prod/admin-api-token               AccessDeniedException
+  AssumeRole       cbpoc-svc-detector-role                       AccessDenied
+  GetSecretValue   cbpoc-svc/app/db-credentials                  AccessDeniedException
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  AssumeRole       cbpoc-svc-breakglass-admin                    AccessDenied
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetSecretValue   cbpoc-svc/prod/payment-gateway-key            AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetParameter     /cbpoc-svc/app/config                         AccessDeniedException
+  GetObject        app/orders/1797551394.json                    AccessDenied
+  GetObject        app/orders/1797551574.json                    AccessDenied
+reading the detector log (up to 300 s)
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+  seen 13/24
+Step 4 automatic containment (breaker armed), style explorer, rate 1.0/s (step4_auto_20261217-155350.json)
+role cbpoc-svc-entry-20261217-155350: stolen session stolen-explorer-20261217-155350, sibling session sibling-20261217-155350
+times are after the first decoy touch
+first decoy touch:               0.0 s  (GetParameter /cbpoc-svc/prod/admin-api-token)
+detector saw it:                 5.7 s  (action: contained cbpoc-svc-deny-stolen-explorer-20261217-155350 (+2 hop sessions; trust deny 3 ids))
+deny written by the detector:    9.0 s
+stolen session, Secrets Manager: first refusal   13.8 s, full block   13.8 s
+stolen session, S3: first refusal   13.8 s, full block   13.8 s
+stolen session, STS (open a new session): first refusal  290.9 s, full block  290.9 s
+stolen session's role hop (billing-admin), Secrets Manager: first refusal   15.1 s, full block   15.1 s
+sibling session, Secrets Manager: 276 checks, 0 refused
+sibling session, S3: 276 checks, 0 refused
+sibling session, STS (open a new session): 276 checks, 0 refused
+sibling's role hop (billing-admin), Secrets Manager: 276 checks, 0 refused
+attacker after first decoy:   52 calls, 10 worked, 42 refused; first refused call   14.6 s
+jewel reads that worked:      0 before the first decoy touch, 1 after it (+0 switches onto the jewel role after it)
+PASS (deny written, attacker's reads blocked, sibling never refused): True
++ .venv/bin/python aws/step4_service.py release
+Step 4 automatic containment (breaker armed), style explorer, rate 1.0/s (step4_auto_20261217-155350.json)
+role cbpoc-svc-entry-20261217-155350: stolen session stolen-explorer-20261217-155350, sibling session sibling-20261217-155350
+times are after the first decoy touch
+first decoy touch:               0.0 s  (GetParameter /cbpoc-svc/prod/admin-api-token)
+detector saw it:                 5.7 s  (action: contained cbpoc-svc-deny-stolen-explorer-20261217-155350 (+2 hop sessions; trust deny 3 ids))
+deny written by the detector:    9.0 s
+stolen session, Secrets Manager: first refusal   13.8 s, full block   13.8 s
+stolen session, S3: first refusal   13.8 s, full block   13.8 s
+stolen session, STS (open a new session): first refusal  290.9 s, full block  290.9 s
+stolen session's role hop (billing-admin), Secrets Manager: first refusal   15.1 s, full block   15.1 s
+sibling session, Secrets Manager: 276 checks, 0 refused
+sibling session, S3: 276 checks, 0 refused
+sibling session, STS (open a new session): 276 checks, 0 refused
+sibling's role hop (billing-admin), Secrets Manager: 276 checks, 0 refused
+attacker after first decoy:   52 calls, 10 worked, 42 refused; first refused call   14.6 s
+jewel reads that worked:      0 before the first decoy touch, 1 after it (+0 switches onto the jewel role after it)
+PASS (deny written, attacker's reads blocked, sibling never refused): True
+undo (deny removed by the operator): first allowed    9.5 s, restored  336.8 s after removal (Secrets Manager check)
++ .venv/bin/python aws/step4_service.py disarm
+breaker disarmed (detector MODE=observe)
+
+== teardown (always runs) Thu Dec 17 16:11:58 PST 2026
++ .venv/bin/python aws/step4_service.py teardown
+teardown done
+== check Thu Dec 17 16:13:19 PST 2026
++ .venv/bin/python aws/step4_service.py check
+LEFT OVER:
+  log group /aws/lambda/cbpoc-svc-app
+leftovers found; waiting 120 s, then teardown and check once more
++ .venv/bin/python aws/step4_service.py teardown
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (remove_targets: ResourceNotFoundException)
+  (delete_function: ResourceNotFoundException)
+  (delete_function: ResourceNotFoundException)
+  (delete_log_group: ResourceNotFoundException)
+  (stop_logging: TrailNotFoundException)
+  (delete_trail: TrailNotFoundException)
+  (delete_table: ResourceNotFoundException)
+teardown done
++ .venv/bin/python aws/step4_service.py check
+check: nothing left (no cbpoc-svc resources found)
+== finished Thu Dec 17 16:15:31 PST 2026 with exit code 0

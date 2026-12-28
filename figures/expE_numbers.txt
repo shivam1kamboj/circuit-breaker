@@ -1,0 +1,15 @@
+Experiment E: IAM inline session deny + S3 bucket-policy deny together, fresh role + bucket per trial
+region us-east-2, test call s3:GetObject every 0.2 s, cutoff 900 s, quiet window 120 s, 5 trials, 2026-11-22 10:12
+first refusal (s):          p50 32.2, p95 32.3
+full block (s):             p50 32.2, p95 32.3  (cut off at 900 s: 0/5)
+leak share after 1st refusal: p50 0.000, p95 0.000  (allowed/total: 0/1978)
+open time D_eff = int p_allow dt (s): p50 31.8, p95 31.9  (IAM inline deny, Step 3 v3: mean 29.5 s, range 21.0-38.3; scripts/expD_figure.py)
+undo, first allowed call (s):  p50 32.6, p95 33.6
+undo, last refused call (s):   p50 32.2, p95 33.3  (not settled by 900 s: 0/5)
+Phase 1 gate: p95 detect 13.4 s + p95 full block = 45.7 s -> Go
+per trial: first refusal | full block | leak share | undo first allow | undo complete
+  32.2 | 32.2 | 0.000 | 31.9 | 31.6
+  32.3 | 32.3 | 0.000 | 33.3 | 33.0
+  32.2 | 32.2 | 0.000 | 31.9 | 31.7
+  32.1 | 32.1 | 0.000 | 32.6 | 32.2
+  32.0 | 32.0 | 0.000 | 33.7 | 33.4

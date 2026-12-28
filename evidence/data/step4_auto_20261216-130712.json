@@ -1,0 +1,5714 @@
+{
+ "style": "explorer",
+ "rate": 1.0,
+ "picks": 60,
+ "seed": 1797455232,
+ "role": "cbpoc-svc-entry-20261216-130712",
+ "session": "stolen-explorer-20261216-130712",
+ "sibling": "sibling-20261216-130712",
+ "t0": 1797455249.548007,
+ "calls": [
+  {
+   "i": 0,
+   "t": 1797455249.575404,
+   "api": "ListSecrets",
+   "target": "*",
+   "kind": "real",
+   "rid": "d05f60ae-72da-4020-b8df-1ce5901b00e2",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 1,
+   "t": 1797455250.97219,
+   "api": "DescribeParameters",
+   "target": "*",
+   "kind": "real",
+   "rid": "116c5dbb-dc2d-474f-ba46-c5c87a574a5f",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 2,
+   "t": 1797455252.5371258,
+   "api": "ListBuckets",
+   "target": "*",
+   "kind": "real",
+   "rid": "GS00RW2VSMA6H7TV",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 3,
+   "t": 1797455254.114929,
+   "api": "ListObjectsV2",
+   "target": "cbpoc-svc-data-000000000000-us-east-2",
+   "kind": "real",
+   "rid": "8YQ46VKW1FM2XMJX",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 4,
+   "t": 1797455255.7974982,
+   "api": "ListObjectsV2",
+   "target": "cbpoc-svc-trail-000000000000-us-east-2",
+   "kind": "real",
+   "rid": "5TQ6G9QBVVY5X03H",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 5,
+   "t": 1797455257.2447,
+   "api": "ListRoles",
+   "target": "*",
+   "kind": "real",
+   "rid": "6805e4a9-2590-4b84-bb1c-47042f720e9b",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 6,
+   "t": 1797455258.944426,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "0da646e7-b617-43d2-940e-ef00f3734585",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 7,
+   "t": 1797455260.0770822,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "d65f3c0a-6da2-4a24-a504-ed8e0d32daf7",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 8,
+   "t": 1797455261.466698,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "ec5a222e-97a7-4135-b34b-a0a589c53662",
+   "error": null,
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 9,
+   "t": 1797455263.1398468,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "b715bd78-f71f-4c71-b747-76041c3eea86",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 10,
+   "t": 1797455264.26842,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "141660e8-75ff-4b42-b40c-691bf03f4dbd",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 11,
+   "t": 1797455265.374479,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "9bafe90d-9a9f-43e7-8f9b-9d8de01ba900",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 12,
+   "t": 1797455266.458657,
+   "api": "GetObject",
+   "target": "app/orders/1797454980.json",
+   "kind": "real",
+   "rid": "PDWJYNEWHFK8B3H9",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 13,
+   "t": 1797455267.562349,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "3f54f1e2-1b58-4a51-a9d1-880a2cf05c50",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 14,
+   "t": 1797455268.6425228,
+   "api": "GetObject",
+   "target": "app/orders/1797455100.json",
+   "kind": "real",
+   "rid": "6PVFSMPAWMVKF3R3",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 15,
+   "t": 1797455270.672342,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "664dd903-7a96-4d37-a4c7-86497e8421e3",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 16,
+   "t": 1797455271.7581341,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "937c17cb-693a-4444-bf14-c1324ad3a90e",
+   "error": null,
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 17,
+   "t": 1797455273.1966422,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-app-role",
+   "kind": "real",
+   "rid": "9df25d80-9d47-4774-88e2-b87b80e7757b",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 18,
+   "t": 1797455274.274935,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "7d6f6f44-fe53-4152-9464-dc860086bbce",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 19,
+   "t": 1797455275.3583722,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "c577fc29-64a9-4846-8166-d51e39df649c",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 20,
+   "t": 1797455276.453456,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "43a33953-4f39-47ca-adc9-482ab597eb2b",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 21,
+   "t": 1797455277.535821,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "47f14e72-f410-4c07-9599-a178d2c4f56e",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 22,
+   "t": 1797455278.634078,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "40ce0904-b8cb-4953-a1b0-7c2b46fda269",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 23,
+   "t": 1797455279.719693,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "abba1752-f4e8-4b5b-b712-38c35e9b7cbe",
+   "error": "AccessDeniedException",
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 24,
+   "t": 1797455281.111199,
+   "api": "GetObject",
+   "target": "app/orders/1797454860.json",
+   "kind": "real",
+   "rid": "DV52JJ16JZAQNFSP",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 25,
+   "t": 1797455282.533657,
+   "api": "GetObject",
+   "target": "app/orders/1797454740.json",
+   "kind": "real",
+   "rid": "FFXWQ4KQS96RNR76",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 26,
+   "t": 1797455283.655194,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "3952ddfe-c0dc-4ca0-923a-e07477d7597d",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 27,
+   "t": 1797455285.0495381,
+   "api": "GetObject",
+   "target": "app/orders/1797454980.json",
+   "kind": "real",
+   "rid": "KRGT6827KB4PD807",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 28,
+   "t": 1797455286.2051818,
+   "api": "GetObject",
+   "target": "app/orders/1797454920.json",
+   "kind": "real",
+   "rid": "3S6AD0RS2BQKMTQ6",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 29,
+   "t": 1797455287.9264572,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "0717cd2f-fea5-45bb-ade3-ad1fd6bba7ba",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 30,
+   "t": 1797455289.015149,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "e0895be5-2aea-4b1e-89b5-e9dce5eba5e6",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 31,
+   "t": 1797455290.108667,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "86def45f-82df-47fb-aa30-9a5a6b0776c5",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 32,
+   "t": 1797455291.1984,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "d96f8651-caf8-488b-a941-6ab57db2b440",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 33,
+   "t": 1797455292.2910879,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "317dfe68-fc6c-4846-a88e-616981d3d084",
+   "error": "AccessDeniedException",
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 34,
+   "t": 1797455293.6940129,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "860fa2a2-eec6-441f-b51f-6bfbcbbc9f15",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 35,
+   "t": 1797455294.784776,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "732c45ce-87d0-46c7-b24b-740e8cc020af",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 36,
+   "t": 1797455295.87922,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "9f8e2354-fade-4ab1-a1ed-bc0bbf9bf735",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 37,
+   "t": 1797455296.964951,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "d92b0d08-4b15-4e4d-96d1-a21a121c44f9",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 38,
+   "t": 1797455298.4186182,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "53f0f838-20d0-4090-b1b7-6d569c905c04",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 39,
+   "t": 1797455299.499207,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "8bb44f16-12fa-449a-883a-5a38c336dd6b",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 40,
+   "t": 1797455300.59417,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "70deab36-6728-4763-b3d0-3ec0d7b70ff0",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 41,
+   "t": 1797455301.6778948,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "fc1b72a6-1e12-43a7-845c-9519cef508ce",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 42,
+   "t": 1797455303.129382,
+   "api": "GetObject",
+   "target": "app/orders/1797454920.json",
+   "kind": "real",
+   "rid": "13SNGYDXRE90NN7M",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 43,
+   "t": 1797455304.210187,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "fd0b4c01-200a-4b11-98fd-a089a51e723e",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 44,
+   "t": 1797455305.30252,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "3ed1f5af-be8d-4354-98ca-be62649a3a6e",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 45,
+   "t": 1797455306.381875,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "99bc927d-c364-4e8d-94ef-1ac2b51bf66e",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 46,
+   "t": 1797455307.465198,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "625c9dc0-08bd-49ce-98d0-017f2f852475",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 47,
+   "t": 1797455308.896411,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "65d4ae24-db4a-42eb-98f5-5bf5c1ac8a8e",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 48,
+   "t": 1797455309.9841762,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "9eae720e-61af-46bd-aef9-830952a29bfd",
+   "error": "AccessDeniedException",
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 49,
+   "t": 1797455311.3733351,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "9d862f0c-3c42-4644-b096-0bec16e042ba",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 50,
+   "t": 1797455312.48654,
+   "api": "GetObject",
+   "target": "app/state.json",
+   "kind": "real",
+   "rid": "SJX236JQR1RSH2MC",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 51,
+   "t": 1797455313.610813,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "c51d1d45-44fe-42b5-85ba-3bd6615e021b",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 52,
+   "t": 1797455315.039118,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "2d2c27fb-3f22-4fc9-a3fd-da86a9c12a18",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 53,
+   "t": 1797455316.167489,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "64f6bac8-b5f1-48f0-84cb-d622ee53d4db",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 54,
+   "t": 1797455317.5477278,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "d191e570-517e-48de-890f-58e0dbc43041",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 55,
+   "t": 1797455318.70592,
+   "api": "GetObject",
+   "target": "exports/customer-records-2026.csv",
+   "kind": "jewel",
+   "rid": "JXYGPJFR9DMBS0QN",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 56,
+   "t": 1797455319.831007,
+   "api": "GetObject",
+   "target": "app/orders/1797455100.json",
+   "kind": "real",
+   "rid": "S073KYNX581NDC3D",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 57,
+   "t": 1797455320.914121,
+   "api": "GetObject",
+   "target": "app/state.json",
+   "kind": "real",
+   "rid": "7D5176VTQEND102R",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 58,
+   "t": 1797455321.994787,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "e3365593-153f-4d90-a953-a0a98240b7b0",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 59,
+   "t": 1797455323.096287,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "50a1e76d-c2f5-49eb-a89d-884be99089d6",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 60,
+   "t": 1797455324.5599139,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "80610630-1cce-4751-9790-750c214a2a93",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 61,
+   "t": 1797455325.6511428,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "cb07bd15-2cfd-449c-a5ac-4605b3c784b7",
+   "error": "AccessDeniedException",
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 62,
+   "t": 1797455327.101849,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "46966b0a-90c0-4fbd-9eb4-c07cb9744f55",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 63,
+   "t": 1797455328.225336,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "50f3a613-cc14-4ce8-bfdf-6ecbddccf87f",
+   "error": "AccessDeniedException",
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 64,
+   "t": 1797455329.606087,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "0761680e-1a65-4a4f-ab58-dbece9c7fa22",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 65,
+   "t": 1797455330.7725818,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "a7c2a6bb-51dc-44f7-b379-90b87e8ca950",
+   "error": "AccessDeniedException",
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 66,
+   "t": 1797455332.247349,
+   "api": "GetObject",
+   "target": "exports/customer-records-2026.csv",
+   "kind": "jewel",
+   "rid": "SSSPB1BY606PWH87",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 67,
+   "t": 1797455333.390854,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "80c9850d-7762-4d6a-82c2-1cabb4668c9e",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 68,
+   "t": 1797455334.5775502,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "1109e0b9-7b67-4627-8ccd-08d3cf7ddb7b",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 69,
+   "t": 1797455335.6655202,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "e91989f7-3f7c-4c44-8584-28ac202ae615",
+   "error": "AccessDeniedException",
+   "via": "stolen"
+  },
+  {
+   "i": 70,
+   "t": 1797455336.760227,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "fc1c15ea-433a-4102-a67c-6bce0994611b",
+   "error": null,
+   "via": "stolen"
+  },
+  {
+   "i": 71,
+   "t": 1797455337.8510988,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "1795a1d0-33f4-451d-880b-4374dd95c406",
+   "error": "AccessDeniedException",
+   "via": "hop:cbpoc-svc-billing-admin"
+  },
+  {
+   "i": 72,
+   "t": 1797455339.307014,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "71083356-75b6-4511-b6f7-0dac34faeeec",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 73,
+   "t": 1797455340.387552,
+   "api": "GetObject",
+   "target": "app/orders/1797455040.json",
+   "kind": "real",
+   "rid": "A0XE4DJVGDJ41ET1",
+   "error": "AccessDenied",
+   "via": "stolen"
+  },
+  {
+   "i": 74,
+   "t": 1797455341.468513,
+   "api": "GetObject",
+   "target": "app/orders/1797455040.json",
+   "kind": "real",
+   "rid": "PKPZJWQ9YKCGSS8G",
+   "error": "AccessDenied",
+   "via": "stolen"
+  }
+ ],
+ "polls": [
+  {
+   "t": 0.0,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 1.397,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 2.982,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 4.488,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 6.03,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 7.696,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 9.179,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 10.743,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 12.152,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 13.803,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 15.321,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 16.645,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 18.108,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 19.795,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 21.236,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 22.641,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 24.231,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "stolen_sts": true,
+   "hop_secretsmanager": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 25.542,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 27.007,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 28.637,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 30.217,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 31.8,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 33.438,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 35.301,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 37.616,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 39.492,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 41.224,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 42.989,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 44.731,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 46.45,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 48.033,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 49.611,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 51.205,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 52.778,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 54.613,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 56.358,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 58.007,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 59.569,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 61.163,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 63.083,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 64.805,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 66.394,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 67.998,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 69.998,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 71.635,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 73.714,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 75.302,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 76.876,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 78.445,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 80.014,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 81.593,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 83.167,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 84.73,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 86.318,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 87.867,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 89.464,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 91.018,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 92.594,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 94.169,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 95.793,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 97.774,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 99.427,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 100.999,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 102.559,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 104.132,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 105.705,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 107.286,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 108.858,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 110.623,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 112.369,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 114.098,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 115.674,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 117.24,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 118.815,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 120.389,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 121.96,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 123.533,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 125.093,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 126.716,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 128.714,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 130.33,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 131.912,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 133.483,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 135.357,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 137.16,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 138.754,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 140.306,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 141.884,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 143.459,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 145.034,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 146.599,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 148.156,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 149.745,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 154.461,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 156.019,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 157.615,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 159.165,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 160.756,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 162.332,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 163.907,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 166.2,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 167.951,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 169.683,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 171.29,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 173.275,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 174.911,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 176.489,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 178.059,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 179.644,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 181.226,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 183.598,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 185.332,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 186.973,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 188.545,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 190.117,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 191.689,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 193.269,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 194.837,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 197.229,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 198.975,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 200.604,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 202.179,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 204.046,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 205.782,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 207.423,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 208.994,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 210.608,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 212.627,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 214.241,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 215.805,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 217.382,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 218.952,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 220.551,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 222.108,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 223.742,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 225.613,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 227.345,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 228.921,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 230.486,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 232.061,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 233.652,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 235.783,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 237.763,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 239.426,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 241.003,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 242.544,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 244.166,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 246.158,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 248.161,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 249.894,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 251.472,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 253.037,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 254.622,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 256.215,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 258.366,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 260.341,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 261.945,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 263.553,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 265.091,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 266.662,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 268.227,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 269.835,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 271.747,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 273.464,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 275.062,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 276.719,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 278.492,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 280.222,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 281.868,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 283.441,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 285.304,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 287.07,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 288.668,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 290.252,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 291.839,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 293.393,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 294.974,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 296.545,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 298.12,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": true,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 299.695,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 301.272,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 302.836,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 304.421,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 305.989,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 307.568,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 309.132,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 310.697,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 312.287,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 313.854,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 315.423,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 317.278,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 319.024,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 320.681,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 322.243,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 323.812,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 325.381,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 326.957,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 328.53,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 330.102,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 331.724,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 334.352,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 336.239,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 337.973,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 339.53,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 341.121,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 342.684,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 344.264,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 345.816,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 347.392,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 348.988,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 350.553,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 352.105,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 353.692,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 355.268,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 356.843,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 358.428,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  },
+  {
+   "t": 359.971,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "stolen_sts": false,
+   "hop_secretsmanager": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true,
+   "sibling_sts": true,
+   "sibhop_secretsmanager": true
+  }
+ ],
+ "detector": [
+  {
+   "rid": "141660e8-75ff-4b42-b40c-691bf03f4dbd",
+   "t_lambda": 1797455266.542637,
+   "event": "GetSecretValue",
+   "source": "aws.secretsmanager",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:07:44Z",
+   "ebTime": "2026-12-16T21:07:44Z",
+   "request": {
+    "secretId": "cbpoc-svc/prod/deploy-user-access-key"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455267.5536296
+  },
+  {
+   "rid": "0da646e7-b617-43d2-940e-ef00f3734585",
+   "t_lambda": 1797455266.8806138,
+   "event": "GetParameter",
+   "source": "aws.ssm",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:07:39Z",
+   "ebTime": "2026-12-16T21:07:39Z",
+   "request": {
+    "name": "/cbpoc-svc/prod/admin-api-token"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455267.8680606
+  },
+  {
+   "rid": "3f54f1e2-1b58-4a51-a9d1-880a2cf05c50",
+   "t_lambda": 1797455269.6311219,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:07:47Z",
+   "ebTime": "2026-12-16T21:07:47Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261216-130712-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455270.0578604
+  },
+  {
+   "rid": "b715bd78-f71f-4c71-b747-76041c3eea86",
+   "t_lambda": 1797455272.2719166,
+   "event": "GetParameter",
+   "source": "aws.ssm",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:07:43Z",
+   "ebTime": "2026-12-16T21:07:43Z",
+   "request": {
+    "name": "/cbpoc-svc/prod/admin-api-token"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455272.6782172
+  },
+  {
+   "rid": "43a33953-4f39-47ca-adc9-482ab597eb2b",
+   "t_lambda": 1797455278.3582397,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:07:56Z",
+   "ebTime": "2026-12-16T21:07:56Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261216-130712-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455278.7916179
+  },
+  {
+   "rid": "70deab36-6728-4763-b3d0-3ec0d7b70ff0",
+   "t_lambda": 1797455302.847962,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:08:20Z",
+   "ebTime": "2026-12-16T21:08:20Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261216-130712-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455303.2554924
+  },
+  {
+   "rid": "99bc927d-c364-4e8d-94ef-1ac2b51bf66e",
+   "t_lambda": 1797455308.5278685,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:08:26Z",
+   "ebTime": "2026-12-16T21:08:26Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261216-130712-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455308.9511883
+  },
+  {
+   "rid": "64f6bac8-b5f1-48f0-84cb-d622ee53d4db",
+   "t_lambda": 1797455318.052579,
+   "event": "GetSecretValue",
+   "source": "aws.secretsmanager",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261216-130712/stolen-explorer-20261216-130712",
+   "principalId": "AROAEXAMPLE0000000033:stolen-explorer-20261216-130712",
+   "session": "stolen-explorer-20261216-130712",
+   "sourceIdentity": "stolen-explorer-20261216-130712",
+   "accessKeyId": "ASIAEXAMPLE000000022",
+   "error": "AccessDenied",
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T21:08:36Z",
+   "ebTime": "2026-12-16T21:08:36Z",
+   "request": {
+    "secretId": "cbpoc-svc/prod/deploy-user-access-key"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+   "t_action": 1797455318.4660985
+  }
+ ],
+ "summary": {
+  "first_decoy": {
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token"
+  },
+  "ref": "first decoy touch",
+  "detector_seen": 7.6,
+  "deny_written": 8.61,
+  "detector_action": "contained cbpoc-svc-deny-stolen-explorer-20261216-130712 (+3 roles for hops)",
+  "hop_secretsmanager_first_refusal": 16.15,
+  "hop_secretsmanager_full_block": 16.15,
+  "stolen_s3_first_refusal": 16.15,
+  "stolen_s3_full_block": 16.15,
+  "stolen_secretsmanager_first_refusal": 16.15,
+  "stolen_secretsmanager_full_block": 16.15,
+  "stolen_sts_first_refusal": 290.3,
+  "stolen_sts_full_block": 290.3,
+  "sibhop_secretsmanager_checks": 217,
+  "sibhop_secretsmanager_refused": 0,
+  "sibling_s3_checks": 217,
+  "sibling_s3_refused": 0,
+  "sibling_secretsmanager_checks": 217,
+  "sibling_secretsmanager_refused": 0,
+  "sibling_sts_checks": 217,
+  "sibling_sts_refused": 0,
+  "attacker_calls_after_decoy": 62,
+  "attacker_ok_after_decoy": 20,
+  "attacker_refused_after_decoy": 42,
+  "jewel_reads_ok_after_decoy": 11,
+  "jewel_reads_ok_before_decoy": 0,
+  "attacker_first_refused_call": 16.41,
+  "worked_after_full_block": [
+   {
+    "t": 17.51,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-breakglass-admin",
+    "kind": "decoy",
+    "via": "stolen"
+   },
+   {
+    "t": 19.69,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel",
+    "via": "stolen"
+   },
+   {
+    "t": 32.25,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel",
+    "via": "stolen"
+   },
+   {
+    "t": 41.65,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-breakglass-admin",
+    "kind": "decoy",
+    "via": "stolen"
+   },
+   {
+    "t": 47.44,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-breakglass-admin",
+    "kind": "decoy",
+    "via": "stolen"
+   },
+   {
+    "t": 49.95,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel",
+    "via": "stolen"
+   },
+   {
+    "t": 65.62,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel",
+    "via": "stolen"
+   },
+   {
+    "t": 68.16,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel",
+    "via": "stolen"
+   },
+   {
+    "t": 70.66,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel",
+    "via": "stolen"
+   },
+   {
+    "t": 77.82,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel",
+    "via": "stolen"
+   }
+  ],
+  "sibling_never_refused": true,
+  "stolen_blocked": true,
+  "pass": true
+ },
+ "release": {
+  "t": 1797455931.8097641,
+  "removed": [
+   "cbpoc-svc-app-role/cbpoc-svc-deny-stolen-explorer-20261216-130712",
+   "cbpoc-svc-billing-admin/cbpoc-svc-deny-stolen-explorer-20261216-130712",
+   "cbpoc-svc-breakglass-admin/cbpoc-svc-deny-stolen-explorer-20261216-130712",
+   "cbpoc-svc-entry-20261216-130712/cbpoc-svc-deny-stolen-explorer-20261216-130712"
+  ],
+  "polls": [
+   [
+    1.937,
+    false
+   ],
+   [
+    2.541,
+    false
+   ],
+   [
+    3.188,
+    false
+   ],
+   [
+    3.795,
+    false
+   ],
+   [
+    4.383,
+    false
+   ],
+   [
+    4.969,
+    false
+   ],
+   [
+    5.662,
+    false
+   ],
+   [
+    6.338,
+    false
+   ],
+   [
+    6.943,
+    false
+   ],
+   [
+    7.552,
+    false
+   ],
+   [
+    8.434,
+    false
+   ],
+   [
+    9.028,
+    false
+   ],
+   [
+    9.648,
+    false
+   ],
+   [
+    10.531,
+    false
+   ],
+   [
+    11.126,
+    false
+   ],
+   [
+    11.728,
+    true
+   ],
+   [
+    12.321,
+    true
+   ],
+   [
+    12.627,
+    true
+   ],
+   [
+    12.918,
+    true
+   ],
+   [
+    13.266,
+    true
+   ],
+   [
+    13.567,
+    true
+   ],
+   [
+    13.864,
+    true
+   ],
+   [
+    14.196,
+    true
+   ],
+   [
+    14.496,
+    true
+   ],
+   [
+    14.812,
+    true
+   ],
+   [
+    15.111,
+    true
+   ],
+   [
+    15.393,
+    true
+   ],
+   [
+    15.771,
+    true
+   ],
+   [
+    16.074,
+    true
+   ],
+   [
+    16.374,
+    true
+   ],
+   [
+    16.673,
+    true
+   ],
+   [
+    16.961,
+    true
+   ],
+   [
+    17.255,
+    true
+   ],
+   [
+    17.547,
+    true
+   ],
+   [
+    17.868,
+    true
+   ],
+   [
+    18.163,
+    true
+   ],
+   [
+    18.473,
+    true
+   ],
+   [
+    18.764,
+    true
+   ],
+   [
+    19.052,
+    true
+   ],
+   [
+    19.341,
+    true
+   ],
+   [
+    19.632,
+    true
+   ],
+   [
+    19.961,
+    true
+   ],
+   [
+    20.252,
+    true
+   ],
+   [
+    20.561,
+    true
+   ],
+   [
+    20.853,
+    true
+   ],
+   [
+    21.148,
+    true
+   ],
+   [
+    21.439,
+    true
+   ],
+   [
+    21.716,
+    true
+   ],
+   [
+    22.064,
+    true
+   ],
+   [
+    22.353,
+    true
+   ],
+   [
+    22.666,
+    true
+   ],
+   [
+    22.959,
+    true
+   ],
+   [
+    23.258,
+    true
+   ],
+   [
+    23.548,
+    true
+   ],
+   [
+    23.842,
+    true
+   ],
+   [
+    24.161,
+    true
+   ],
+   [
+    24.457,
+    true
+   ],
+   [
+    24.766,
+    true
+   ],
+   [
+    25.064,
+    true
+   ],
+   [
+    25.358,
+    true
+   ],
+   [
+    25.733,
+    true
+   ],
+   [
+    26.023,
+    true
+   ],
+   [
+    26.324,
+    true
+   ],
+   [
+    26.611,
+    true
+   ],
+   [
+    26.905,
+    true
+   ],
+   [
+    27.193,
+    true
+   ],
+   [
+    27.488,
+    true
+   ],
+   [
+    27.832,
+    true
+   ],
+   [
+    28.121,
+    true
+   ],
+   [
+    28.437,
+    true
+   ],
+   [
+    28.728,
+    true
+   ],
+   [
+    29.017,
+    true
+   ],
+   [
+    29.308,
+    true
+   ],
+   [
+    29.597,
+    true
+   ],
+   [
+    29.929,
+    true
+   ],
+   [
+    30.221,
+    true
+   ],
+   [
+    30.541,
+    true
+   ],
+   [
+    30.835,
+    true
+   ],
+   [
+    31.124,
+    true
+   ],
+   [
+    31.408,
+    true
+   ],
+   [
+    31.703,
+    true
+   ],
+   [
+    32.025,
+    true
+   ],
+   [
+    32.316,
+    true
+   ],
+   [
+    32.615,
+    true
+   ],
+   [
+    32.91,
+    true
+   ],
+   [
+    33.202,
+    true
+   ],
+   [
+    33.491,
+    true
+   ],
+   [
+    33.783,
+    true
+   ],
+   [
+    34.12,
+    true
+   ],
+   [
+    34.411,
+    true
+   ],
+   [
+    34.724,
+    true
+   ],
+   [
+    35.011,
+    true
+   ],
+   [
+    35.298,
+    true
+   ],
+   [
+    35.587,
+    true
+   ],
+   [
+    35.879,
+    true
+   ],
+   [
+    36.215,
+    true
+   ],
+   [
+    36.505,
+    true
+   ],
+   [
+    36.824,
+    true
+   ],
+   [
+    37.111,
+    true
+   ],
+   [
+    37.405,
+    true
+   ],
+   [
+    37.696,
+    true
+   ],
+   [
+    37.987,
+    true
+   ],
+   [
+    38.318,
+    true
+   ],
+   [
+    38.611,
+    true
+   ],
+   [
+    38.919,
+    true
+   ],
+   [
+    39.217,
+    true
+   ],
+   [
+    39.507,
+    true
+   ],
+   [
+    39.79,
+    true
+   ],
+   [
+    40.083,
+    true
+   ],
+   [
+    40.411,
+    true
+   ],
+   [
+    40.703,
+    true
+   ],
+   [
+    41.019,
+    true
+   ],
+   [
+    41.311,
+    true
+   ],
+   [
+    41.601,
+    true
+   ],
+   [
+    41.891,
+    true
+   ],
+   [
+    42.179,
+    true
+   ],
+   [
+    42.924,
+    true
+   ],
+   [
+    43.232,
+    false
+   ],
+   [
+    43.562,
+    false
+   ],
+   [
+    44.22,
+    true
+   ],
+   [
+    44.813,
+    true
+   ],
+   [
+    45.132,
+    true
+   ],
+   [
+    45.416,
+    true
+   ],
+   [
+    45.736,
+    true
+   ],
+   [
+    46.032,
+    true
+   ],
+   [
+    46.322,
+    true
+   ],
+   [
+    46.613,
+    true
+   ],
+   [
+    46.904,
+    true
+   ],
+   [
+    47.228,
+    true
+   ],
+   [
+    47.522,
+    true
+   ],
+   [
+    47.834,
+    true
+   ],
+   [
+    48.128,
+    true
+   ],
+   [
+    48.411,
+    true
+   ],
+   [
+    48.703,
+    true
+   ],
+   [
+    48.997,
+    true
+   ],
+   [
+    49.326,
+    true
+   ],
+   [
+    49.615,
+    true
+   ],
+   [
+    49.927,
+    true
+   ],
+   [
+    50.215,
+    true
+   ],
+   [
+    50.508,
+    true
+   ],
+   [
+    50.797,
+    true
+   ],
+   [
+    51.091,
+    true
+   ],
+   [
+    51.425,
+    true
+   ],
+   [
+    51.725,
+    true
+   ],
+   [
+    52.025,
+    true
+   ],
+   [
+    52.317,
+    true
+   ],
+   [
+    52.61,
+    true
+   ],
+   [
+    52.903,
+    true
+   ],
+   [
+    53.195,
+    true
+   ],
+   [
+    53.522,
+    true
+   ],
+   [
+    53.822,
+    true
+   ],
+   [
+    54.131,
+    true
+   ],
+   [
+    54.418,
+    true
+   ],
+   [
+    54.718,
+    true
+   ],
+   [
+    55.002,
+    true
+   ],
+   [
+    55.295,
+    true
+   ],
+   [
+    55.618,
+    true
+   ],
+   [
+    55.911,
+    true
+   ],
+   [
+    56.228,
+    true
+   ],
+   [
+    56.512,
+    true
+   ],
+   [
+    56.802,
+    true
+   ],
+   [
+    57.091,
+    true
+   ],
+   [
+    57.384,
+    true
+   ],
+   [
+    57.712,
+    true
+   ],
+   [
+    58.049,
+    true
+   ],
+   [
+    58.333,
+    true
+   ],
+   [
+    58.625,
+    true
+   ],
+   [
+    58.911,
+    true
+   ],
+   [
+    59.195,
+    true
+   ],
+   [
+    59.483,
+    true
+   ],
+   [
+    59.811,
+    true
+   ],
+   [
+    60.105,
+    true
+   ],
+   [
+    60.418,
+    true
+   ],
+   [
+    60.716,
+    true
+   ],
+   [
+    61.008,
+    true
+   ],
+   [
+    61.382,
+    true
+   ],
+   [
+    61.675,
+    true
+   ],
+   [
+    61.992,
+    true
+   ],
+   [
+    62.286,
+    true
+   ],
+   [
+    62.578,
+    true
+   ],
+   [
+    62.955,
+    true
+   ],
+   [
+    63.25,
+    true
+   ],
+   [
+    63.56,
+    true
+   ],
+   [
+    63.852,
+    true
+   ],
+   [
+    64.14,
+    true
+   ],
+   [
+    64.433,
+    true
+   ],
+   [
+    64.749,
+    true
+   ],
+   [
+    65.054,
+    true
+   ],
+   [
+    65.359,
+    true
+   ],
+   [
+    65.665,
+    true
+   ],
+   [
+    65.959,
+    true
+   ],
+   [
+    66.248,
+    true
+   ],
+   [
+    66.53,
+    true
+   ],
+   [
+    66.817,
+    true
+   ],
+   [
+    67.153,
+    true
+   ],
+   [
+    67.449,
+    true
+   ],
+   [
+    67.761,
+    true
+   ],
+   [
+    68.053,
+    true
+   ],
+   [
+    68.344,
+    true
+   ],
+   [
+    68.723,
+    true
+   ],
+   [
+    69.011,
+    true
+   ],
+   [
+    69.329,
+    true
+   ],
+   [
+    69.623,
+    true
+   ],
+   [
+    69.918,
+    true
+   ],
+   [
+    70.295,
+    true
+   ],
+   [
+    70.593,
+    true
+   ],
+   [
+    70.905,
+    true
+   ],
+   [
+    71.201,
+    true
+   ],
+   [
+    71.491,
+    true
+   ],
+   [
+    71.87,
+    true
+   ],
+   [
+    72.166,
+    true
+   ],
+   [
+    72.484,
+    true
+   ],
+   [
+    72.777,
+    true
+   ],
+   [
+    73.069,
+    true
+   ],
+   [
+    73.444,
+    true
+   ],
+   [
+    73.739,
+    true
+   ],
+   [
+    74.048,
+    true
+   ],
+   [
+    74.339,
+    true
+   ],
+   [
+    74.624,
+    true
+   ],
+   [
+    74.91,
+    true
+   ],
+   [
+    75.542,
+    false
+   ],
+   [
+    75.822,
+    false
+   ],
+   [
+    76.483,
+    false
+   ],
+   [
+    77.111,
+    true
+   ],
+   [
+    77.727,
+    false
+   ],
+   [
+    78.003,
+    false
+   ],
+   [
+    78.583,
+    true
+   ],
+   [
+    79.211,
+    true
+   ],
+   [
+    79.515,
+    false
+   ],
+   [
+    79.807,
+    false
+   ],
+   [
+    80.405,
+    true
+   ],
+   [
+    80.99,
+    true
+   ],
+   [
+    81.305,
+    true
+   ],
+   [
+    81.598,
+    true
+   ],
+   [
+    81.915,
+    true
+   ],
+   [
+    82.203,
+    true
+   ],
+   [
+    82.495,
+    true
+   ],
+   [
+    82.784,
+    true
+   ],
+   [
+    83.076,
+    true
+   ],
+   [
+    83.403,
+    true
+   ],
+   [
+    83.695,
+    true
+   ],
+   [
+    84.009,
+    true
+   ],
+   [
+    84.299,
+    true
+   ],
+   [
+    84.59,
+    true
+   ],
+   [
+    84.873,
+    true
+   ],
+   [
+    85.169,
+    true
+   ],
+   [
+    85.499,
+    true
+   ],
+   [
+    85.789,
+    true
+   ],
+   [
+    86.108,
+    true
+   ],
+   [
+    86.396,
+    true
+   ],
+   [
+    86.682,
+    true
+   ],
+   [
+    86.975,
+    true
+   ],
+   [
+    87.265,
+    true
+   ],
+   [
+    87.599,
+    true
+   ],
+   [
+    87.895,
+    true
+   ],
+   [
+    88.203,
+    true
+   ],
+   [
+    88.495,
+    true
+   ],
+   [
+    88.787,
+    true
+   ],
+   [
+    89.075,
+    true
+   ],
+   [
+    89.372,
+    true
+   ],
+   [
+    89.695,
+    true
+   ],
+   [
+    89.986,
+    true
+   ],
+   [
+    90.302,
+    true
+   ],
+   [
+    90.599,
+    true
+   ],
+   [
+    90.89,
+    true
+   ],
+   [
+    91.264,
+    true
+   ],
+   [
+    91.562,
+    true
+   ],
+   [
+    91.867,
+    true
+   ],
+   [
+    92.162,
+    true
+   ],
+   [
+    92.444,
+    true
+   ],
+   [
+    92.744,
+    true
+   ],
+   [
+    93.031,
+    true
+   ],
+   [
+    93.365,
+    true
+   ],
+   [
+    93.652,
+    true
+   ],
+   [
+    93.976,
+    true
+   ],
+   [
+    94.26,
+    true
+   ],
+   [
+    94.551,
+    true
+   ],
+   [
+    94.839,
+    true
+   ],
+   [
+    95.127,
+    true
+   ],
+   [
+    95.463,
+    true
+   ],
+   [
+    95.753,
+    true
+   ],
+   [
+    96.069,
+    true
+   ],
+   [
+    96.363,
+    true
+   ],
+   [
+    96.688,
+    true
+   ],
+   [
+    97.038,
+    true
+   ],
+   [
+    97.324,
+    true
+   ],
+   [
+    97.64,
+    true
+   ],
+   [
+    97.934,
+    true
+   ],
+   [
+    98.225,
+    true
+   ],
+   [
+    98.516,
+    true
+   ],
+   [
+    98.874,
+    true
+   ],
+   [
+    99.216,
+    true
+   ],
+   [
+    99.505,
+    true
+   ],
+   [
+    99.794,
+    true
+   ],
+   [
+    100.082,
+    true
+   ],
+   [
+    100.445,
+    true
+   ],
+   [
+    100.777,
+    true
+   ],
+   [
+    101.068,
+    true
+   ],
+   [
+    101.359,
+    true
+   ],
+   [
+    101.648,
+    true
+   ],
+   [
+    101.939,
+    true
+   ],
+   [
+    102.277,
+    true
+   ],
+   [
+    102.566,
+    true
+   ],
+   [
+    102.884,
+    true
+   ],
+   [
+    103.174,
+    true
+   ],
+   [
+    103.468,
+    true
+   ],
+   [
+    103.849,
+    true
+   ],
+   [
+    104.138,
+    true
+   ],
+   [
+    104.458,
+    true
+   ],
+   [
+    104.752,
+    true
+   ],
+   [
+    105.044,
+    true
+   ],
+   [
+    105.33,
+    true
+   ],
+   [
+    105.623,
+    true
+   ],
+   [
+    105.947,
+    true
+   ],
+   [
+    106.243,
+    true
+   ],
+   [
+    106.554,
+    true
+   ],
+   [
+    106.844,
+    true
+   ],
+   [
+    107.134,
+    true
+   ],
+   [
+    107.416,
+    true
+   ],
+   [
+    107.71,
+    true
+   ],
+   [
+    108.044,
+    true
+   ],
+   [
+    108.336,
+    true
+   ],
+   [
+    108.64,
+    true
+   ],
+   [
+    108.939,
+    true
+   ],
+   [
+    109.225,
+    true
+   ],
+   [
+    109.518,
+    true
+   ],
+   [
+    109.811,
+    true
+   ],
+   [
+    110.144,
+    true
+   ],
+   [
+    110.431,
+    true
+   ],
+   [
+    110.739,
+    true
+   ],
+   [
+    111.032,
+    true
+   ],
+   [
+    111.616,
+    true
+   ],
+   [
+    111.912,
+    true
+   ],
+   [
+    112.241,
+    true
+   ],
+   [
+    112.533,
+    true
+   ],
+   [
+    112.849,
+    true
+   ],
+   [
+    113.144,
+    true
+   ],
+   [
+    113.435,
+    true
+   ],
+   [
+    113.814,
+    true
+   ],
+   [
+    114.109,
+    true
+   ],
+   [
+    114.413,
+    true
+   ],
+   [
+    114.778,
+    true
+   ],
+   [
+    115.072,
+    true
+   ],
+   [
+    115.383,
+    true
+   ],
+   [
+    115.674,
+    true
+   ],
+   [
+    115.989,
+    true
+   ],
+   [
+    116.278,
+    true
+   ],
+   [
+    116.566,
+    true
+   ],
+   [
+    116.856,
+    true
+   ],
+   [
+    117.145,
+    true
+   ],
+   [
+    117.483,
+    true
+   ],
+   [
+    117.774,
+    true
+   ],
+   [
+    118.094,
+    true
+   ],
+   [
+    118.385,
+    true
+   ],
+   [
+    118.679,
+    true
+   ],
+   [
+    118.964,
+    true
+   ],
+   [
+    119.253,
+    true
+   ],
+   [
+    119.58,
+    true
+   ],
+   [
+    119.877,
+    true
+   ],
+   [
+    120.186,
+    true
+   ],
+   [
+    120.478,
+    true
+   ],
+   [
+    120.768,
+    true
+   ],
+   [
+    121.061,
+    true
+   ],
+   [
+    121.353,
+    true
+   ],
+   [
+    121.677,
+    true
+   ],
+   [
+    121.968,
+    true
+   ],
+   [
+    122.284,
+    true
+   ],
+   [
+    122.814,
+    true
+   ],
+   [
+    123.101,
+    true
+   ],
+   [
+    123.394,
+    true
+   ],
+   [
+    123.773,
+    true
+   ],
+   [
+    124.067,
+    true
+   ],
+   [
+    124.367,
+    true
+   ],
+   [
+    124.663,
+    true
+   ],
+   [
+    124.955,
+    true
+   ],
+   [
+    125.247,
+    true
+   ],
+   [
+    125.874,
+    false
+   ],
+   [
+    126.155,
+    false
+   ],
+   [
+    126.804,
+    true
+   ],
+   [
+    127.447,
+    true
+   ],
+   [
+    127.728,
+    true
+   ],
+   [
+    128.053,
+    true
+   ],
+   [
+    128.346,
+    true
+   ],
+   [
+    128.64,
+    true
+   ],
+   [
+    129.017,
+    true
+   ],
+   [
+    129.314,
+    true
+   ],
+   [
+    129.628,
+    true
+   ],
+   [
+    129.924,
+    true
+   ],
+   [
+    130.254,
+    true
+   ],
+   [
+    130.641,
+    true
+   ],
+   [
+    130.939,
+    true
+   ],
+   [
+    131.224,
+    true
+   ],
+   [
+    131.514,
+    true
+   ],
+   [
+    131.816,
+    true
+   ],
+   [
+    132.164,
+    true
+   ],
+   [
+    132.457,
+    true
+   ],
+   [
+    132.769,
+    true
+   ],
+   [
+    133.063,
+    true
+   ],
+   [
+    133.359,
+    true
+   ],
+   [
+    133.736,
+    true
+   ],
+   [
+    134.029,
+    true
+   ],
+   [
+    134.91,
+    true
+   ],
+   [
+    135.201,
+    true
+   ],
+   [
+    135.49,
+    true
+   ],
+   [
+    135.833,
+    true
+   ],
+   [
+    136.124,
+    true
+   ],
+   [
+    136.435,
+    true
+   ],
+   [
+    136.727,
+    true
+   ],
+   [
+    137.025,
+    true
+   ],
+   [
+    137.402,
+    true
+   ],
+   [
+    137.689,
+    true
+   ],
+   [
+    138.019,
+    true
+   ],
+   [
+    138.31,
+    true
+   ],
+   [
+    138.611,
+    true
+   ],
+   [
+    138.979,
+    true
+   ],
+   [
+    139.281,
+    true
+   ],
+   [
+    139.588,
+    true
+   ],
+   [
+    139.882,
+    true
+   ],
+   [
+    140.161,
+    true
+   ],
+   [
+    140.452,
+    true
+   ],
+   [
+    140.794,
+    true
+   ],
+   [
+    141.16,
+    true
+   ],
+   [
+    141.452,
+    true
+   ],
+   [
+    141.748,
+    true
+   ],
+   [
+    142.125,
+    true
+   ],
+   [
+    142.425,
+    true
+   ],
+   [
+    142.733,
+    true
+   ],
+   [
+    143.027,
+    true
+   ],
+   [
+    143.317,
+    true
+   ],
+   [
+    143.697,
+    true
+   ],
+   [
+    143.993,
+    true
+   ],
+   [
+    144.302,
+    true
+   ],
+   [
+    144.597,
+    true
+   ],
+   [
+    144.886,
+    true
+   ],
+   [
+    145.177,
+    true
+   ],
+   [
+    145.474,
+    true
+   ],
+   [
+    145.794,
+    true
+   ],
+   [
+    146.088,
+    true
+   ],
+   [
+    146.4,
+    true
+   ],
+   [
+    146.69,
+    true
+   ],
+   [
+    146.982,
+    true
+   ],
+   [
+    147.264,
+    true
+   ],
+   [
+    147.559,
+    true
+   ],
+   [
+    147.891,
+    true
+   ],
+   [
+    148.182,
+    true
+   ],
+   [
+    148.494,
+    true
+   ],
+   [
+    148.784,
+    true
+   ],
+   [
+    149.079,
+    true
+   ],
+   [
+    149.372,
+    true
+   ],
+   [
+    149.663,
+    true
+   ],
+   [
+    149.986,
+    true
+   ],
+   [
+    150.283,
+    true
+   ],
+   [
+    150.6,
+    true
+   ],
+   [
+    150.926,
+    true
+   ],
+   [
+    151.222,
+    true
+   ],
+   [
+    151.561,
+    true
+   ],
+   [
+    151.857,
+    true
+   ],
+   [
+    152.171,
+    true
+   ],
+   [
+    152.467,
+    true
+   ],
+   [
+    152.763,
+    true
+   ],
+   [
+    153.132,
+    true
+   ],
+   [
+    153.426,
+    true
+   ],
+   [
+    153.737,
+    true
+   ],
+   [
+    154.024,
+    true
+   ],
+   [
+    154.319,
+    true
+   ],
+   [
+    154.707,
+    true
+   ],
+   [
+    154.997,
+    true
+   ],
+   [
+    155.309,
+    true
+   ],
+   [
+    155.6,
+    true
+   ],
+   [
+    155.893,
+    true
+   ],
+   [
+    156.186,
+    true
+   ],
+   [
+    156.482,
+    true
+   ],
+   [
+    156.806,
+    true
+   ],
+   [
+    157.098,
+    true
+   ],
+   [
+    157.413,
+    true
+   ],
+   [
+    157.707,
+    true
+   ],
+   [
+    157.999,
+    true
+   ],
+   [
+    158.377,
+    true
+   ],
+   [
+    158.664,
+    true
+   ],
+   [
+    159.735,
+    true
+   ],
+   [
+    160.033,
+    true
+   ],
+   [
+    160.326,
+    true
+   ],
+   [
+    160.621,
+    true
+   ],
+   [
+    160.905,
+    true
+   ],
+   [
+    161.199,
+    true
+   ],
+   [
+    161.523,
+    true
+   ],
+   [
+    161.821,
+    true
+   ],
+   [
+    162.144,
+    true
+   ],
+   [
+    162.443,
+    true
+   ],
+   [
+    162.736,
+    true
+   ],
+   [
+    163.098,
+    true
+   ],
+   [
+    163.388,
+    true
+   ],
+   [
+    163.698,
+    true
+   ],
+   [
+    163.994,
+    true
+   ],
+   [
+    164.288,
+    true
+   ],
+   [
+    164.668,
+    true
+   ],
+   [
+    164.961,
+    true
+   ],
+   [
+    165.277,
+    true
+   ],
+   [
+    165.569,
+    true
+   ],
+   [
+    165.861,
+    true
+   ],
+   [
+    166.243,
+    true
+   ],
+   [
+    166.53,
+    true
+   ],
+   [
+    166.85,
+    true
+   ],
+   [
+    167.144,
+    true
+   ],
+   [
+    167.434,
+    true
+   ],
+   [
+    167.724,
+    true
+   ],
+   [
+    168.012,
+    true
+   ],
+   [
+    168.34,
+    true
+   ],
+   [
+    168.631,
+    true
+   ],
+   [
+    168.951,
+    true
+   ],
+   [
+    169.24,
+    true
+   ],
+   [
+    169.528,
+    true
+   ],
+   [
+    169.822,
+    true
+   ],
+   [
+    170.117,
+    true
+   ],
+   [
+    170.436,
+    true
+   ],
+   [
+    170.725,
+    true
+   ],
+   [
+    171.047,
+    true
+   ],
+   [
+    171.33,
+    true
+   ],
+   [
+    171.616,
+    true
+   ],
+   [
+    171.909,
+    true
+   ],
+   [
+    172.202,
+    true
+   ],
+   [
+    172.534,
+    true
+   ],
+   [
+    172.829,
+    true
+   ],
+   [
+    173.138,
+    true
+   ],
+   [
+    173.418,
+    true
+   ],
+   [
+    173.707,
+    true
+   ],
+   [
+    173.996,
+    true
+   ],
+   [
+    174.289,
+    true
+   ],
+   [
+    174.631,
+    true
+   ],
+   [
+    174.923,
+    true
+   ],
+   [
+    175.234,
+    true
+   ],
+   [
+    175.525,
+    true
+   ],
+   [
+    175.817,
+    true
+   ],
+   [
+    176.108,
+    true
+   ],
+   [
+    176.399,
+    true
+   ],
+   [
+    176.727,
+    true
+   ],
+   [
+    177.025,
+    true
+   ],
+   [
+    177.334,
+    true
+   ],
+   [
+    177.626,
+    true
+   ],
+   [
+    177.918,
+    true
+   ],
+   [
+    178.21,
+    true
+   ],
+   [
+    178.501,
+    true
+   ],
+   [
+    178.824,
+    true
+   ],
+   [
+    179.116,
+    true
+   ],
+   [
+    179.426,
+    true
+   ],
+   [
+    179.716,
+    true
+   ],
+   [
+    180.007,
+    true
+   ],
+   [
+    180.29,
+    true
+   ],
+   [
+    180.626,
+    true
+   ],
+   [
+    181.002,
+    true
+   ],
+   [
+    181.292,
+    true
+   ],
+   [
+    181.58,
+    true
+   ],
+   [
+    181.875,
+    true
+   ],
+   [
+    182.166,
+    true
+   ],
+   [
+    182.495,
+    true
+   ],
+   [
+    182.789,
+    true
+   ],
+   [
+    183.094,
+    true
+   ],
+   [
+    183.384,
+    true
+   ],
+   [
+    183.664,
+    true
+   ],
+   [
+    183.944,
+    true
+   ],
+   [
+    184.239,
+    true
+   ],
+   [
+    184.589,
+    true
+   ],
+   [
+    184.885,
+    true
+   ],
+   [
+    185.194,
+    true
+   ],
+   [
+    185.489,
+    true
+   ],
+   [
+    185.781,
+    true
+   ],
+   [
+    186.074,
+    true
+   ],
+   [
+    186.372,
+    true
+   ]
+  ],
+  "restored": true,
+  "first_allow": 11.728,
+  "complete": 126.155
+ }
+}

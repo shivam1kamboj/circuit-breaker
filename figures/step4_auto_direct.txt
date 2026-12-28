@@ -1,0 +1,18 @@
+Step 4 automatic containment (breaker armed), style direct, rate 1.0/s (step4_auto_20261217-221814.json)
+role cbpoc-svc-entry-20261217-221814: stolen session stolen-direct-20261217-221814, sibling session sibling-20261217-221814
+times are after the attack start
+attacker touched no decoy: the breaker had nothing to act on
+detector saw it:              n/a  (action: None)
+deny written by the detector: n/a
+stolen session, Secrets Manager: first refusal n/a, full block n/a
+stolen session, S3: first refusal n/a, full block n/a
+stolen session, STS (open a new session): first refusal n/a, full block n/a
+stolen session's role hop (billing-admin), Secrets Manager: first refusal n/a, full block n/a
+sibling session, Secrets Manager: 510 checks, 0 refused
+sibling session, S3: 510 checks, 0 refused
+sibling session, STS (open a new session): 510 checks, 0 refused
+sibling's role hop (billing-admin), Secrets Manager: 510 checks, 0 refused
+attacker after first decoy:   0 calls, 0 worked, 0 refused; first refused call n/a
+jewel reads that worked:      3 before the first decoy touch, 0 after it (+0 switches onto the jewel role after it)
+PASS (deny written, attacker's reads blocked, sibling never refused): False
+undo (deny removed by the operator): first allowed n/a, restored    0.0 s after removal (Secrets Manager check, old stolen credentials)

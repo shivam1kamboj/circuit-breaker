@@ -1,0 +1,7 @@
+Step 3 enforcement delay: put_role_policy (session-scoped deny) -> session fully blocked
+region us-east-2, test call ssm:GetParameter every 0.2 s, 2026-11-19 21:15
+fully blocked 8/20 trials (no call allowed for 15 s)
+first refusal: p50 7.8 s, p95 8.6 s
+still letting calls through at 120 s: 12/20
+last allowed, fully blocked trials only: 18.2 to 95.7 s
+trials with calls let through after the first refusal: 20 (3 to 46 calls each)

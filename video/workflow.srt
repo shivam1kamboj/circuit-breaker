@@ -1,0 +1,163 @@
+1
+00:00:00,200 --> 00:00:06,075
+Circuit Breaker. How one owner runs a team of AI agents to build a security product.
+
+2
+00:00:07,567 --> 00:00:11,467
+Shivam is the owner. He sets the goal, and approves work.
+
+3
+00:00:11,667 --> 00:00:15,342
+A strategist chat helps him plan, and writes the tickets.
+
+4
+00:00:15,534 --> 00:00:20,434
+The runners, Claude Code, Antigravity, or any agent, share one folder.
+
+5
+00:00:20,634 --> 00:00:23,484
+Each ticket says which hat a runner wears.
+
+6
+00:00:24,967 --> 00:00:30,042
+To start any runner, Shivam types one line: resume from NEXT.md
+
+7
+00:00:30,234 --> 00:00:36,209
+The board picks the work: its own open ticket first, then a review, then the top approved ticket.
+
+8
+00:00:36,400 --> 00:00:39,725
+Nobody names a ticket, a runner, or a folder.
+
+9
+00:00:41,200 --> 00:00:43,825
+The work lives in tickets, on a board.
+
+10
+00:00:44,000 --> 00:00:47,775
+Only Shivam moves new work from the backlog to ready.
+
+11
+00:00:47,967 --> 00:00:54,667
+Claude takes the build ticket, and holds the shared AWS account. Nobody else may use it meanwhile.
+
+12
+00:00:54,867 --> 00:01:01,592
+Antigravity reviews work it did not build. One ticket passes. The other goes back, with two findings.
+
+13
+00:01:01,967 --> 00:01:04,467
+Then it picks up research, on its own.
+
+14
+00:01:05,967 --> 00:01:09,142
+The board tool enforces a few simple rules.
+
+15
+00:01:09,334 --> 00:01:13,084
+One ticket per runner, and only one builder at a time.
+
+16
+00:01:13,267 --> 00:01:18,367
+One runner on AWS at a time, and any spending needs Shivam's yes.
+
+17
+00:01:18,567 --> 00:01:23,017
+A reviewer never reviews its own work, and tests the exact commit.
+
+18
+00:01:23,200 --> 00:01:26,125
+And each runner commits only its own files.
+
+19
+00:01:27,596 --> 00:01:30,371
+Every piece of work goes through the same loop.
+
+20
+00:01:30,563 --> 00:01:36,438
+The builder records a commit. The gate tests exactly that commit, and an auditor checks it.
+
+21
+00:01:36,629 --> 00:01:42,054
+It recomputes the numbers from raw data, and checks for regressions and overclaiming.
+
+22
+00:01:42,229 --> 00:01:47,079
+Then it passes the work, or sends it back. It never fixes the work itself.
+
+23
+00:01:48,563 --> 00:01:52,388
+Here is a real finding, from the seventeenth of December.
+
+24
+00:01:52,563 --> 00:01:59,363
+A note claimed one hundred eighty-one chases. The auditor recomputed it from the raw AWS data.
+
+25
+00:01:59,563 --> 00:02:04,188
+Only two were real. The other one hundred seventy-nine chased nothing.
+
+26
+00:02:04,363 --> 00:02:11,913
+Reviews also have an end. Only real problems send work back, and at most twice. After that, Shivam decides.
+
+27
+00:02:13,396 --> 00:02:16,321
+Before any review, the gate must be green.
+
+28
+00:02:16,496 --> 00:02:21,271
+It runs the tests, and recomputes every headline number from raw data.
+
+29
+00:02:21,463 --> 00:02:25,038
+Sixty-eight of sixty-eight claims match. Gate green.
+
+30
+00:02:26,528 --> 00:02:29,103
+And this is the owner's whole toolkit.
+
+31
+00:02:29,295 --> 00:02:32,745
+Resume from NEXT.md, to start a runner.
+
+32
+00:02:32,928 --> 00:02:35,503
+A status pulse, in three lines.
+
+33
+00:02:35,695 --> 00:02:38,195
+A progress reel, of what changed.
+
+34
+00:02:38,395 --> 00:02:41,245
+A five minute brief, with his decisions.
+
+35
+00:02:41,428 --> 00:02:45,278
+And two board commands: approve new work, or sign it off.
+
+36
+00:02:46,759 --> 00:02:49,984
+One real day. Two runners, one folder.
+
+37
+00:02:50,159 --> 00:03:01,009
+Claude ran eight AWS trials. A direct attacker was not stopped, and that was recorded as it happened. Overnight, six more ran, until the login expired.
+
+38
+00:03:01,192 --> 00:03:05,992
+Antigravity passed one review, sent one back, and wrote a research note.
+
+39
+00:03:06,159 --> 00:03:10,434
+The strategist chat installed the board, and limited review rounds.
+
+40
+00:03:10,626 --> 00:03:12,701
+Shivam approved the spending.
+
+41
+00:03:14,859 --> 00:03:22,784
+The owner gives a few plain prompts. The board sets the rules. The runners do the work. And every number is recomputed.

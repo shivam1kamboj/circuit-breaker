@@ -1,0 +1,122 @@
+[
+ {
+  "session": "victim-1795149291-0",
+  "api_ack": 0.3446810245513916,
+  "delay": 8.284862041473389,
+  "leaks_after": 1
+ },
+ {
+  "session": "victim-1795149305-1",
+  "api_ack": 0.14009714126586914,
+  "delay": 8.376352071762085,
+  "leaks_after": 3
+ },
+ {
+  "session": "victim-1795149319-2",
+  "api_ack": 0.13715195655822754,
+  "delay": 8.062807083129883,
+  "leaks_after": 2
+ },
+ {
+  "session": "victim-1795149333-3",
+  "api_ack": 0.1699199676513672,
+  "delay": 8.409480094909668,
+  "leaks_after": 2
+ },
+ {
+  "session": "victim-1795149347-4",
+  "api_ack": 0.12209796905517578,
+  "delay": 6.774835824966431,
+  "leaks_after": 5
+ },
+ {
+  "session": "victim-1795149360-5",
+  "api_ack": 0.13729190826416016,
+  "delay": 7.664220094680786,
+  "leaks_after": 7
+ },
+ {
+  "session": "victim-1795149373-6",
+  "api_ack": 0.13336491584777832,
+  "delay": 8.646949768066406,
+  "leaks_after": 4
+ },
+ {
+  "session": "victim-1795149388-7",
+  "api_ack": 0.13529586791992188,
+  "delay": 7.977283716201782,
+  "leaks_after": 2
+ },
+ {
+  "session": "victim-1795149402-8",
+  "api_ack": 0.1493980884552002,
+  "delay": 8.31156611442566,
+  "leaks_after": 2
+ },
+ {
+  "session": "victim-1795149416-9",
+  "api_ack": 0.143815279006958,
+  "delay": 8.16142225265503,
+  "leaks_after": 4
+ },
+ {
+  "session": "victim-1795149430-10",
+  "api_ack": 0.14151597023010254,
+  "delay": 7.748780012130737,
+  "leaks_after": 4
+ },
+ {
+  "session": "victim-1795149444-11",
+  "api_ack": 0.14012598991394043,
+  "delay": 8.913285970687866,
+  "leaks_after": 7
+ },
+ {
+  "session": "victim-1795149458-12",
+  "api_ack": 0.14923524856567383,
+  "delay": 7.4961793422698975,
+  "leaks_after": 5
+ },
+ {
+  "session": "victim-1795149472-13",
+  "api_ack": 0.15712833404541016,
+  "delay": 7.620414972305298,
+  "leaks_after": 5
+ },
+ {
+  "session": "victim-1795149485-14",
+  "api_ack": 0.14264917373657227,
+  "delay": 7.83970308303833,
+  "leaks_after": 3
+ },
+ {
+  "session": "victim-1795149499-15",
+  "api_ack": 0.13309216499328613,
+  "delay": 8.067098140716553,
+  "leaks_after": 3
+ },
+ {
+  "session": "victim-1795149513-16",
+  "api_ack": 0.1978440284729004,
+  "delay": 8.86587119102478,
+  "leaks_after": 0
+ },
+ {
+  "session": "victim-1795149527-17",
+  "api_ack": 0.18530797958374023,
+  "delay": 7.615309000015259,
+  "leaks_after": 1
+ },
+ {
+  "session": "victim-1795149541-18",
+  "api_ack": 0.17539310455322266,
+  "delay": 8.773903131484985,
+  "leaks_after": 2
+ },
+ {
+  "session": "victim-1795149555-19",
+  "api_ack": 0.176192045211792,
+  "delay": 7.8813159465789795,
+  "leaks_after": 2
+ }
+]

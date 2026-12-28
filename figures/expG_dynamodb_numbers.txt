@@ -1,0 +1,15 @@
+Experiment G: IAM inline session deny alone, timed on dynamodb, fresh role + resource per trial
+region us-east-2, test call dynamodb:GetItem every 0.2 s, cutoff 900 s, quiet window 120 s, 5 trials, 2026-11-22 15:02
+first refusal (s):          p50 300.4, p95 300.5
+full block (s):             p50 300.4, p95 300.5  (cut off at 900 s: 0/5)
+leak share after 1st refusal: p50 0.000, p95 0.000  (allowed/total: 0/2008)
+open time D_eff = int p_allow dt (s): p50 300.1, p95 300.2
+undo, first allowed call (s):  p50 179.9, p95 179.9
+undo, last refused call (s):   p50 179.6, p95 179.6  (not settled by 900 s: 0/5)
+Phase 1 gate: p95 detect 13.4 s + p95 full block = 313.9 s -> Adjust
+per trial: first refusal | full block | leak share | open time | undo complete
+  300.4 | 300.4 | 0.000 | 300.1 | 179.6
+  300.5 | 300.5 | 0.000 | 300.2 | 120.0
+  300.4 | 300.4 | 0.000 | 300.1 | 179.5
+  300.3 | 300.3 | 0.000 | 300.0 | 179.6
+  300.2 | 300.2 | 0.000 | 299.9 | 179.6

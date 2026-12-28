@@ -1,0 +1,255 @@
+== step 4 service experiment (demo), log data/step4_demo_20261218-020508.log, started Fri Dec 18 02:05:08 PST 2026
+
+== stage setup Fri Dec 18 02:05:08 PST 2026
++ .venv/bin/python aws/step4_service.py setup
+Will create in us-east-2 (all named cbpoc-svc..., tagged project=cbpoc, fake data only):
+  S3      cbpoc-svc-data-<account>-us-east-2: app/* (service), exports/customer-records-2026.csv (jewel), backups/customer-records-full.csv (decoy)
+  S3      cbpoc-svc-trail-<account>-us-east-2: CloudTrail log files (expire after 7 days)
+  Secrets cbpoc-svc/app/db-credentials (service), cbpoc-svc/prod/payment-gateway-key (jewel), cbpoc-svc/prod/deploy-user-access-key (decoy)
+  SSM     /cbpoc-svc/app/config (service), /cbpoc-svc/prod/admin-api-token (decoy)
+  IAM     roles under /cbpoc-svc/: cbpoc-svc-app-role, cbpoc-svc-detector-role, cbpoc-svc-billing-admin (jewel), cbpoc-svc-breakglass-admin (decoy)
+  Lambda  cbpoc-svc-app (every minute via rule cbpoc-svc-app-every-minute), cbpoc-svc-detector
+  Logs    /aws/lambda/cbpoc-svc-app, /aws/lambda/cbpoc-svc-detector (3-day retention)
+  Trail   cbpoc-svc-trail: management events + S3 data events for the service bucket only
+  Rules   cbpoc-svc-watch-get-secret-value, cbpoc-svc-watch-assume-role, cbpoc-svc-watch-get-object, cbpoc-svc-watch-get-parameter, cbpoc-svc-watch-hops (state ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS)
+  DynamoDB cbpoc-svc-hops (on demand): role hops seen, sessions contained
+Step 4 service experiment: cost estimate for one full run (PREPARED, NOT RUN)
+assumes traffic 60 min, whole run ~2.5 h, region us-east-2
+prices from AWS pricing pages, 2026-11-21 (us-east-1 example rates; see aws/step4_service.py)
+
+if this is the account's only trail
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (1st copy free)            $0.0000
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.0128   (~10,904 mgmt events, ~710 data events)
+
+if another trail already logs management events (2nd copy is paid)
+  Secrets Manager, 3 secrets prorated                     $0.0042
+  Secrets Manager API calls                               $0.0013
+  CloudTrail data events (service bucket)                 $0.0007
+  CloudTrail management events (paid 2nd copy)            $0.2181
+  Lambda requests + duration (list price)                 $0.0005
+  EventBridge (mgmt events free; data events at $1/M)     $0.0007
+  S3 requests (app, trail log files, probes)              $0.0030
+  CloudWatch Logs ingestion (~5 MB)                       $0.0025
+  IAM, STS, SSM standard parameters                       $0.0000
+  total                                                   $0.2309   (~10,904 mgmt events, ~710 data events)
+
+Target: well under $5. Free-tier credits cover it.
+buckets cbpoc-svc-data-000000000000-us-east-2 cbpoc-svc-trail-000000000000-us-east-2
+secrets and parameters
+roles
+hop table cbpoc-svc-hops
+lambdas
+trail cbpoc-svc-trail
+rules
+setup done (the service now runs every minute; teardown removes everything)
+
+== stage warmup Fri Dec 18 02:05:52 PST 2026
++ .venv/bin/python aws/step4_service.py warmup
+warm-up: one call per type, wait until each is seen
+  seen 0/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+  seen 1/4
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1800, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1764, in main
+    warmup()
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 743, in warmup
+    seen, _ = wait_seen(set(warm), t0, wait_max)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 705, in wait_seen
+    for rec in detector_records(since):
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 688, in detector_records
+    for page in logs.get_paginator("filter_log_events").paginate(**kw):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/paginate.py", line 272, in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/paginate.py", line 360, in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredTokenException) when calling the FilterLogEvents operation: The security token included in the request is expired
+
+== teardown (always runs) Fri Dec 18 02:11:24 PST 2026
++ .venv/bin/python aws/step4_service.py teardown
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (delete_function: ExpiredTokenException)
+  (delete_log_group: ExpiredTokenException)
+  (delete_function: ExpiredTokenException)
+  (delete_log_group: ExpiredTokenException)
+  (stop_logging: ExpiredTokenException)
+  (delete_trail: ExpiredTokenException)
+  (delete_secret: ExpiredTokenException)
+  (delete_secret: ExpiredTokenException)
+  (delete_secret: ExpiredTokenException)
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1800, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1793, in main
+    teardown()
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1691, in teardown
+    names = [x["Name"] for pg in ssm.get_paginator("describe_parameters").paginate(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/paginate.py", line 272, in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/paginate.py", line 360, in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredTokenException) when calling the DescribeParameters operation: The security token included in the request is expired
+== check Fri Dec 18 02:11:28 PST 2026
++ .venv/bin/python aws/step4_service.py check
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1800, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1795, in main
+    return check()
+           ^^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1712, in check
+    left = leftovers()
+           ^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1657, in leftovers
+    out += [f"events rule {r['Name']}" for r in ev.list_rules(NamePrefix=P)["Rules"]]
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredTokenException) when calling the ListRules operation: The security token included in the request is expired
+leftovers found; waiting 120 s, then teardown and check once more
++ .venv/bin/python aws/step4_service.py teardown
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (remove_targets: ExpiredTokenException)
+  (delete_rule: ExpiredTokenException)
+  (delete_function: ExpiredTokenException)
+  (delete_log_group: ExpiredTokenException)
+  (delete_function: ExpiredTokenException)
+  (delete_log_group: ExpiredTokenException)
+  (stop_logging: ExpiredTokenException)
+  (delete_trail: ExpiredTokenException)
+  (delete_secret: ExpiredTokenException)
+  (delete_secret: ExpiredTokenException)
+  (delete_secret: ExpiredTokenException)
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1800, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1793, in main
+    teardown()
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1691, in teardown
+    names = [x["Name"] for pg in ssm.get_paginator("describe_parameters").paginate(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/paginate.py", line 272, in __iter__
+    response = self._make_request(current_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/paginate.py", line 360, in _make_request
+    return self._method(**current_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredTokenException) when calling the DescribeParameters operation: The security token included in the request is expired
++ .venv/bin/python aws/step4_service.py check
+Traceback (most recent call last):
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1800, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1795, in main
+    return check()
+           ^^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1712, in check
+    left = leftovers()
+           ^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/aws/step4_service.py", line 1657, in leftovers
+    out += [f"events rule {r['Name']}" for r in ev.list_rules(NamePrefix=P)["Rules"]]
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/circuit-breaker-poc/.venv/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (ExpiredTokenException) when calling the ListRules operation: The security token included in the request is expired
+!! LEFTOVERS REMAIN: see the list above and docs/runbook_step4_service.md
+== finished Fri Dec 18 02:13:32 PST 2026 with exit code 3

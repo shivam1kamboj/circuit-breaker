@@ -1,0 +1,4 @@
+Step 3 detection delay: API call -> CloudTrail -> EventBridge -> Lambda
+region us-east-2, ssm:PutParameter, mode unique, 2026-11-19 20:23
+seen 50/50 calls
+p50 8.1 s, p95 13.4 s, max 16.3 s

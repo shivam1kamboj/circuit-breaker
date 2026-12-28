@@ -1,0 +1,72 @@
+Experiment H, checks after the independent review. All [model].
+Order of clocks: Secrets Manager, S3, DynamoDB, SSM. H2 score, h = ln 1000, 10000 attackers, SE at most 0.005.
+Design: depth x score under budget all+admin (the one attacked by the red team).
+
+1. Direct attacker when friction sees the score late
+   instant, current call included (as modelled)   v=1: 0.9985 0.9981 0.9905 0.9814 | v=10: 0.9984 0.9978 0.9899 0.9803
+    0.0 s late                                    v=1: 0.9979 0.9972 0.9873 0.9754 | v=10: 0.9976 0.9969 0.9867 0.9743
+    1.0 s late                                    v=1: 0.9979 0.9972 0.9873 0.9754 | v=10: 0.9930 0.9916 0.9618 0.9358
+    5.0 s late                                    v=1: 0.9958 0.9948 0.9777 0.9573 | v=10: 0.0000 0.0000 0.0000 0.0000
+   13.4 s late                                    v=1: 0.9598 0.9532 0.8708 0.7853 | v=10: 0.0000 0.0000 0.0000 0.0000
+
+2. With an instant score: refuse calls at the proxy once the score reaches h, instead of delaying them
+   Refusal is the same on every clock. It costs normal users no delay and the same wrong containments.
+   attacker                           refusal | friction, v = 10
+   A1 explorer                        0.9996  | 0.9995 0.9993 0.9951 0.9916
+   A2 direct                          0.9991  | 0.9984 0.9978 0.9899 0.9803
+   A3 mimic, r = 1                    0.0854  | 0.0582 0.0465 0.0237 0.0185
+   A5 insider, 20 normal calls        0.0004  | 0.0002 0.0001 0.0000 0.0000
+   B2 40 reads first                  0.0022  | 0.0019 0.0017 0.0001 0.0000
+   B1 quiet direct, 0 calls per node  0.0000  | 0.0000 0.0000 0.0000 0.0000
+   B1 quiet direct, 2 calls per node  0.6367  | 0.5616 0.5044 0.0150 0.0000
+   B1 quiet direct, 3 calls per node  0.8279  | 0.7771 0.7186 0.1390 0.0192
+   B1 quiet direct, 5 calls per node  0.9573  | 0.9394 0.9256 0.6853 0.4295
+
+3. Wider grid: beta up to 3 instead of 0.95 (retuned, direct attacker, v = 10); beta grid (0.25, 0.5, 0.75, 0.95, 1.25, 1.5, 2.0, 2.5, 3.0)
+   budget 'all' = the task's own wording (p95 over all users < 1 s)
+   seed 0                               beta <= 0.95 all       Secrets Manager flat 0.9984 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9988 (beta 0.95, z 1; admins p95 1.89 s) | gap +0.0004 (0.0002)
+   seed 0                               beta <= 0.95 all       S3              flat 0.9977 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9989 (beta 0.95, z 3; admins p95 7.53 s) | gap +0.0012 (0.0003)
+   seed 0                               beta <= 0.95 all       DynamoDB        flat 0.9900 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9966 (beta 0.95, z 8; admins p95 234.39 s) | gap +0.0066 (0.0008)
+   seed 0                               beta <= 0.95 all       SSM             flat 0.9806 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9938 (beta 0.75, z 10; admins p95 947.22 s) | gap +0.0132 (0.0011)
+   seed 0                               beta <= 0.95 all+admin Secrets Manager flat 0.9984 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9984 (beta 0.95, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 0                               beta <= 0.95 all+admin S3              flat 0.9977 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9978 (beta 0.95, z 0.5; admins p95 0.95 s) | gap +0.0001 (0.0001)
+   seed 0                               beta <= 0.95 all+admin DynamoDB        flat 0.9900 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9899 (beta 0.95, z 0.5; admins p95 0.95 s) | gap -0.0001 (0.0001)
+   seed 0                               beta <= 0.95 all+admin SSM             flat 0.9806 (beta 0.95; users p95 0.95, p99 1.03 s) | depth x score 0.9803 (beta 0.95, z 0.5; admins p95 0.95 s) | gap -0.0003 (0.0002)
+   seed 0                               beta <= 3    all       Secrets Manager flat 0.9989 (beta 1.25; users p95 0.95, p99 1.14 s) | depth x score 0.9990 (beta 1.25, z 0.5; admins p95 1.33 s) | gap +0.0001 (0.0001)
+   seed 0                               beta <= 3    all       S3              flat 0.9989 (beta 1.25; users p95 0.95, p99 1.14 s) | depth x score 0.9989 (beta 1.25, z 0.5; admins p95 1.33 s) | gap +0.0000 (0.0000)
+   seed 0                               beta <= 3    all       DynamoDB        flat 0.9963 (beta 2; users p95 0.95, p99 2.29 s) | depth x score 0.9963 (beta 2, z 0.5; admins p95 1.19 s) | gap +0.0000 (0.0000)
+   seed 0                               beta <= 3    all       SSM             flat 0.9937 (beta 2; users p95 0.95, p99 2.29 s) | depth x score 0.9938 (beta 2.5, z 0.5; admins p95 1.31 s) | gap +0.0001 (0.0001)
+   seed 0                               beta <= 3    all+admin Secrets Manager flat 0.9989 (beta 1.25; users p95 0.95, p99 1.14 s) | depth x score 0.9989 (beta 1.25, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 0                               beta <= 3    all+admin S3              flat 0.9989 (beta 1.25; users p95 0.95, p99 1.14 s) | depth x score 0.9989 (beta 1.25, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 0                               beta <= 3    all+admin DynamoDB        flat 0.9963 (beta 2; users p95 0.95, p99 2.29 s) | depth x score 0.9963 (beta 2, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 0                               beta <= 3    all+admin SSM             flat 0.9937 (beta 2; users p95 0.95, p99 2.29 s) | depth x score 0.9937 (beta 2.5, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 0.95 all       Secrets Manager flat 0.9989 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9991 (beta 0.95, z 3; admins p95 7.46 s) | gap +0.0002 (0.0001)
+   seed 1                               beta <= 0.95 all       S3              flat 0.9985 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9991 (beta 0.95, z 4; admins p95 14.92 s) | gap +0.0006 (0.0002)
+   seed 1                               beta <= 0.95 all       DynamoDB        flat 0.9901 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9969 (beta 0.95, z 8; admins p95 231.39 s) | gap +0.0068 (0.0008)
+   seed 1                               beta <= 0.95 all       SSM             flat 0.9825 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9946 (beta 0.75, z 10; admins p95 941.29 s) | gap +0.0121 (0.0011)
+   seed 1                               beta <= 0.95 all+admin Secrets Manager flat 0.9989 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9989 (beta 0.95, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 0.95 all+admin S3              flat 0.9985 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9985 (beta 0.95, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 0.95 all+admin DynamoDB        flat 0.9901 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9900 (beta 0.95, z 0.5; admins p95 0.95 s) | gap -0.0001 (0.0001)
+   seed 1                               beta <= 0.95 all+admin SSM             flat 0.9825 (beta 0.95; users p95 0.95, p99 1.05 s) | depth x score 0.9822 (beta 0.95, z 0.5; admins p95 0.95 s) | gap -0.0003 (0.0002)
+   seed 1                               beta <= 3    all       Secrets Manager flat 0.9993 (beta 1.5; users p95 0.95, p99 1.50 s) | depth x score 0.9991 (beta 1.25, z 0.5; admins p95 1.32 s) | gap -0.0002 (0.0001)
+   seed 1                               beta <= 3    all       S3              flat 0.9991 (beta 1.5; users p95 0.95, p99 1.50 s) | depth x score 0.9991 (beta 1.5, z 0.5; admins p95 1.30 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 3    all       DynamoDB        flat 0.9969 (beta 2.5; users p95 0.95, p99 9.89 s) | depth x score 0.9969 (beta 2.5, z 0.5; admins p95 1.12 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 3    all       SSM             flat 0.9945 (beta 2.5; users p95 0.95, p99 9.89 s) | depth x score 0.9945 (beta 2.5, z 0.5; admins p95 1.12 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 3    all+admin Secrets Manager flat 0.9993 (beta 1.5; users p95 0.95, p99 1.50 s) | depth x score 0.9993 (beta 1.5, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 3    all+admin S3              flat 0.9991 (beta 1.5; users p95 0.95, p99 1.50 s) | depth x score 0.9991 (beta 1.5, z 0.5; admins p95 0.95 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 3    all+admin DynamoDB        flat 0.9969 (beta 2.5; users p95 0.95, p99 9.89 s) | depth x score 0.9969 (beta 2.5, z 0.5; admins p95 0.89 s) | gap +0.0000 (0.0000)
+   seed 1                               beta <= 3    all+admin SSM             flat 0.9945 (beta 2.5; users p95 0.95, p99 9.89 s) | depth x score 0.9945 (beta 2.5, z 0.5; admins p95 0.89 s) | gap +0.0000 (0.0000)
+   seed 0, c = 3, admins make 20 calls  beta <= 0.95 all       S3              flat 0.7140 (beta 0.95; users p95 0.95, p99 1.02 s) | depth x score 0.8214 (beta 0.95, z 6; admins p95 3.03 s) | gap +0.1074 (0.0031)
+   seed 0, c = 3, admins make 20 calls  beta <= 0.95 all+admin S3              flat 0.7140 (beta 0.95; users p95 0.95, p99 1.02 s) | depth x score 0.8201 (beta 0.95, z 6; admins p95 0.96 s) | gap +0.1061 (0.0031)
+   seed 0, c = 3, admins make 20 calls  beta <= 3    all       S3              flat 0.8214 (beta 2; users p95 0.94, p99 2.21 s) | depth x score 0.8212 (beta 1.5, z 0.5; admins p95 0.13 s) | gap -0.0002 (0.0001)
+   seed 0, c = 3, admins make 20 calls  beta <= 3    all+admin S3              flat 0.8214 (beta 2; users p95 0.94, p99 2.21 s) | depth x score 0.8212 (beta 1.5, z 0.5; admins p95 0.13 s) | gap -0.0002 (0.0001)
+
+4. Closed form against the simulated median time to the jewel, v = 10, d0 = 1 ms, no cap, z = 0, 1, 2, 4
+   largest deviation, 100,000 sessions
+   H1, beta = 0.25: 1.7%
+   H1, beta = 0.5: 1.4%
+   H2, beta = 0.25: 6.6%
+   H2, beta = 0.5: 21.7%
+
+5. Exact mean time (H1, g_max = 1000) against six fresh samples of 100,000 sessions
+   largest deviation: 2.4 standard errors

@@ -1,0 +1,5 @@
+Step 3 enforcement delay: put_role_policy (session-scoped deny) -> first refused call
+region us-east-2, test call ssm:GetParameter, 2026-11-19 20:39
+blocked 20/20 trials
+p50 8.1 s, p95 8.9 s, max 8.9 s
+trials with a call let through after the first refusal: 19

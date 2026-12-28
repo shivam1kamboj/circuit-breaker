@@ -1,0 +1,142 @@
+[
+ {
+  "session": "victim-1795149596-0",
+  "api_ack": 0.3869760036468506,
+  "first_deny": 8.601867914199829,
+  "delay": 95.72823405265808,
+  "allowed_after_first_deny": 36
+ },
+ {
+  "session": "victim-1795149708-1",
+  "api_ack": 0.4678037166595459,
+  "first_deny": 7.782712697982788,
+  "delay": null,
+  "allowed_after_first_deny": 39
+ },
+ {
+  "session": "victim-1795149829-2",
+  "api_ack": 0.4347798824310303,
+  "first_deny": 8.69353699684143,
+  "delay": null,
+  "allowed_after_first_deny": 38
+ },
+ {
+  "session": "victim-1795149949-3",
+  "api_ack": 0.423353910446167,
+  "first_deny": 8.26439881324768,
+  "delay": 39.71334099769592,
+  "allowed_after_first_deny": 11
+ },
+ {
+  "session": "victim-1795150005-4",
+  "api_ack": 0.16619014739990234,
+  "first_deny": 7.991136074066162,
+  "delay": 89.40567803382874,
+  "allowed_after_first_deny": 35
+ },
+ {
+  "session": "victim-1795150110-5",
+  "api_ack": 0.4413290023803711,
+  "first_deny": 8.615248918533325,
+  "delay": null,
+  "allowed_after_first_deny": 36
+ },
+ {
+  "session": "victim-1795150231-6",
+  "api_ack": 0.3578789234161377,
+  "first_deny": 7.714655876159668,
+  "delay": null,
+  "allowed_after_first_deny": 31
+ },
+ {
+  "session": "victim-1795150352-7",
+  "api_ack": 0.4243142604827881,
+  "first_deny": 7.431066274642944,
+  "delay": null,
+  "allowed_after_first_deny": 25
+ },
+ {
+  "session": "victim-1795150473-8",
+  "api_ack": 0.3487222194671631,
+  "first_deny": 7.546658992767334,
+  "delay": null,
+  "allowed_after_first_deny": 32
+ },
+ {
+  "session": "victim-1795150594-9",
+  "api_ack": 0.3999779224395752,
+  "first_deny": 7.2635509967803955,
+  "delay": null,
+  "allowed_after_first_deny": 30
+ },
+ {
+  "session": "victim-1795150715-10",
+  "api_ack": 0.3911478519439697,
+  "first_deny": 7.8743369579315186,
+  "delay": null,
+  "allowed_after_first_deny": 46
+ },
+ {
+  "session": "victim-1795150836-11",
+  "api_ack": 0.4213089942932129,
+  "first_deny": 7.96491003036499,
+  "delay": 88.39656496047974,
+  "allowed_after_first_deny": 21
+ },
+ {
+  "session": "victim-1795150940-12",
+  "api_ack": 0.35797882080078125,
+  "first_deny": 7.9748640060424805,
+  "delay": null,
+  "allowed_after_first_deny": 22
+ },
+ {
+  "session": "victim-1795151061-13",
+  "api_ack": 0.3394460678100586,
+  "first_deny": 6.6979711055755615,
+  "delay": null,
+  "allowed_after_first_deny": 31
+ },
+ {
+  "session": "victim-1795151182-14",
+  "api_ack": 0.4276747703552246,
+  "first_deny": 7.211595058441162,
+  "delay": null,
+  "allowed_after_first_deny": 34
+ },
+ {
+  "session": "victim-1795151303-15",
+  "api_ack": 0.43818068504333496,
+  "first_deny": 7.678553819656372,
+  "delay": 62.38151979446411,
+  "allowed_after_first_deny": 16
+ },
+ {
+  "session": "victim-1795151382-16",
+  "api_ack": 0.362293004989624,
+  "first_deny": 8.583554983139038,
+  "delay": 18.156750917434692,
+  "allowed_after_first_deny": 3
+ },
+ {
+  "session": "victim-1795151416-17",
+  "api_ack": 0.13440680503845215,
+  "first_deny": 7.309567928314209,
+  "delay": null,
+  "allowed_after_first_deny": 34
+ },
+ {
+  "session": "victim-1795151537-18",
+  "api_ack": 0.37117433547973633,
+  "first_deny": 7.582312107086182,
+  "delay": 93.45197224617004,
+  "allowed_after_first_deny": 36
+ },
+ {
+  "session": "victim-1795151646-19",
+  "api_ack": 0.4350268840789795,
+  "first_deny": 8.002364873886108,
+  "delay": 79.81072902679443,
+  "allowed_after_first_deny": 15
+ }
+]

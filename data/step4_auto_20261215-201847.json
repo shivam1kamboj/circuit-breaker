@@ -1,0 +1,1470 @@
+{
+ "style": "explorer",
+ "rate": 1.0,
+ "picks": 60,
+ "seed": 1797394727,
+ "role": "cbpoc-svc-entry-20261215-201847",
+ "session": "stolen-explorer-20261215-201847",
+ "sibling": "sibling-20261215-201847",
+ "t0": 1797394739.1086771,
+ "calls": [
+  {
+   "i": 0,
+   "t": 1797394739.138974,
+   "api": "ListSecrets",
+   "target": "*",
+   "kind": "real",
+   "rid": "260b2668-0fb4-4435-b15d-fdc352dd914f",
+   "error": null
+  },
+  {
+   "i": 1,
+   "t": 1797394740.5472262,
+   "api": "DescribeParameters",
+   "target": "*",
+   "kind": "real",
+   "rid": "18ded062-a71d-4395-93d0-f72bb348deae",
+   "error": null
+  },
+  {
+   "i": 2,
+   "t": 1797394741.9082172,
+   "api": "ListBuckets",
+   "target": "*",
+   "kind": "real",
+   "rid": "VJ2WAXP6CQPNV41M",
+   "error": null
+  },
+  {
+   "i": 3,
+   "t": 1797394743.285988,
+   "api": "ListObjectsV2",
+   "target": "cbpoc-svc-data-000000000000-us-east-2",
+   "kind": "real",
+   "rid": "Z13QX8F448H40QSE",
+   "error": null
+  },
+  {
+   "i": 4,
+   "t": 1797394744.666715,
+   "api": "ListObjectsV2",
+   "target": "cbpoc-svc-trail-000000000000-us-east-2",
+   "kind": "real",
+   "rid": "4GM5EKPJBS1GTH4V",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 5,
+   "t": 1797394746.084599,
+   "api": "ListRoles",
+   "target": "*",
+   "kind": "real",
+   "rid": "1d05f132-8223-49b3-ae41-4c321d463077",
+   "error": null
+  },
+  {
+   "i": 6,
+   "t": 1797394747.479569,
+   "api": "GetObject",
+   "target": "app/orders/1797394575.json",
+   "kind": "real",
+   "rid": "C4501GPYZ6732PZD",
+   "error": null
+  },
+  {
+   "i": 7,
+   "t": 1797394748.588898,
+   "api": "GetObject",
+   "target": "backups/customer-records-full.csv",
+   "kind": "decoy",
+   "rid": "RBEEQ60JKAP1116B",
+   "error": null
+  },
+  {
+   "i": 8,
+   "t": 1797394749.898595,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "43919177-c114-457d-b669-3276da839f7a",
+   "error": null
+  },
+  {
+   "i": 9,
+   "t": 1797394751.036772,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "4b72bc44-f943-4013-9465-bbb621ed28a7",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 10,
+   "t": 1797394752.2943082,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "2a4d3511-d999-488c-808c-a9c4dd6dcd4e",
+   "error": null
+  },
+  {
+   "i": 11,
+   "t": 1797394753.39831,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "19548af9-a28e-456c-abce-047bcd89e047",
+   "error": null
+  },
+  {
+   "i": 12,
+   "t": 1797394754.488723,
+   "api": "GetObject",
+   "target": "app/orders/1797394695.json",
+   "kind": "real",
+   "rid": "EJVKNKCJR25SKF67",
+   "error": null
+  },
+  {
+   "i": 13,
+   "t": 1797394755.834912,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "5eddc80c-f5f8-4526-baca-2a0fb336ccc9",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 14,
+   "t": 1797394756.9185522,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-app-role",
+   "kind": "real",
+   "rid": "ffb4cd3a-8eb3-4ad7-a2d0-97205cff30da",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 15,
+   "t": 1797394758.003237,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "a101dae6-bd73-439c-be61-bc932b31343e",
+   "error": null
+  },
+  {
+   "i": 16,
+   "t": 1797394759.111088,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "09f06ca3-2aa2-4478-8fa7-8e80300b3323",
+   "error": null
+  },
+  {
+   "i": 17,
+   "t": 1797394760.2063959,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "3269a725-fc77-4764-b6bc-4d92339575ee",
+   "error": null
+  },
+  {
+   "i": 18,
+   "t": 1797394761.311645,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "57264074-d52d-4809-b72f-23f625646259",
+   "error": null
+  },
+  {
+   "i": 19,
+   "t": 1797394762.481073,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "309e88cf-2fad-4077-a8f4-b38b76d88c3c",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 20,
+   "t": 1797394763.6200151,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "9ed55e2f-fc4e-4bce-8b00-ad3997f71cb6",
+   "error": null
+  },
+  {
+   "i": 21,
+   "t": 1797394764.730288,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "625460d6-b025-4d4c-9d07-ea1312a85d4a",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 22,
+   "t": 1797394765.818434,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "98f69332-d6a6-4c78-9a86-19611b5ad7d9",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 23,
+   "t": 1797394767.085081,
+   "api": "GetObject",
+   "target": "app/orders/1797394695.json",
+   "kind": "real",
+   "rid": "096ED6DWAWJHZM71",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 24,
+   "t": 1797394768.434569,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "62781690-6ffd-4ef5-a396-180d2dba0426",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 25,
+   "t": 1797394769.553621,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "d6a6723b-0326-4a0f-be79-77405cb96eaa",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 26,
+   "t": 1797394770.644547,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "7a31b472-82e4-4426-9c89-9a1d5dd1701a",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 27,
+   "t": 1797394772.00929,
+   "api": "GetObject",
+   "target": "app/orders/1797394455.json",
+   "kind": "real",
+   "rid": "B0EGV4RB00SK9DPX",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 28,
+   "t": 1797394773.102638,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "f2bcc27f-71ec-4366-9a69-e699ec1bc965",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 29,
+   "t": 1797394774.3588328,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "a93978f9-583c-4128-9661-ab3ff4827a0d",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 30,
+   "t": 1797394775.452047,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "8751c601-e9fc-4cde-a68d-3dee5010eb1e",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 31,
+   "t": 1797394776.538166,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "feccfa42-262d-4192-a17c-fb4f556b1331",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 32,
+   "t": 1797394777.8456519,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-app-role",
+   "kind": "real",
+   "rid": "e68d1433-34c3-4828-b119-0d15c0d57d77",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 33,
+   "t": 1797394778.936376,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "cd2913bf-5bf7-4abb-913c-4fe70304a88a",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 34,
+   "t": 1797394780.216249,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "a048a72a-7a3d-474b-8ce4-da31dfc91102",
+   "error": null
+  },
+  {
+   "i": 35,
+   "t": 1797394781.351228,
+   "api": "GetObject",
+   "target": "app/orders/1797394215.json",
+   "kind": "real",
+   "rid": "DHY5JFDCXCMXP4C1",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 36,
+   "t": 1797394782.4807339,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "ef90c8a7-ec00-4dad-a43f-e0e433733721",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 37,
+   "t": 1797394783.789908,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "c2ddd2a0-eb3f-4f06-93fd-345e2a7ae7ba",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 38,
+   "t": 1797394785.131531,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "d1bad3db-0d3c-48ae-a784-43a440efa125",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 39,
+   "t": 1797394786.388211,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "60acb595-cbf3-45b1-811f-3e6d265460dd",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 40,
+   "t": 1797394787.479964,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "66aea34d-aa66-4207-9cb5-dfaa087b654b",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 41,
+   "t": 1797394788.576412,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "fa4485ca-8f86-4040-ae93-197974aa8adc",
+   "error": null
+  },
+  {
+   "i": 42,
+   "t": 1797394789.744807,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "467842bf-5397-492c-9aea-629e8050372e",
+   "error": null
+  },
+  {
+   "i": 43,
+   "t": 1797394790.86554,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-app-role",
+   "kind": "real",
+   "rid": "26307346-5448-43c0-98a8-88be2e909e5d",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 44,
+   "t": 1797394791.946709,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "ec11a879-1368-4812-88d3-1d18bd65eb19",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 45,
+   "t": 1797394793.036188,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "78ebadf3-b2ed-481c-aa29-98ff46fb6388",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 46,
+   "t": 1797394794.128575,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "d897a577-9ac7-4600-b4bd-40a3e1f36bbd",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 47,
+   "t": 1797394795.37167,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "a63c32a8-82fe-4754-abfb-773ef37c597f",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 48,
+   "t": 1797394796.656941,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "0058cc50-36bf-4576-bdcd-a42ee71096b9",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 49,
+   "t": 1797394797.897551,
+   "api": "GetObject",
+   "target": "app/orders/1797394335.json",
+   "kind": "real",
+   "rid": "1MWPGW34HQRX8YZW",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 50,
+   "t": 1797394798.977643,
+   "api": "GetObject",
+   "target": "app/orders/1797394156.json",
+   "kind": "real",
+   "rid": "M34RR3DQSK09N163",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 51,
+   "t": 1797394800.061147,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/app/db-credentials",
+   "kind": "real",
+   "rid": "9631ed2b-5563-46e9-8c2d-b2d2e6fcf04e",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 52,
+   "t": 1797394801.365542,
+   "api": "GetObject",
+   "target": "app/orders/1797394695.json",
+   "kind": "real",
+   "rid": "E9AQB0QHGMHPY8PM",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 53,
+   "t": 1797394802.452179,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-billing-admin",
+   "kind": "jewel",
+   "rid": "ee86b23a-8e06-4a4f-8cd3-a04617e69701",
+   "error": null
+  },
+  {
+   "i": 54,
+   "t": 1797394803.5348322,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "158466e3-1df3-42c2-87b4-e2d0d3af3d66",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 55,
+   "t": 1797394804.634485,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-breakglass-admin",
+   "kind": "decoy",
+   "rid": "f3cd1e66-a942-4415-9c90-a0d34268fa17",
+   "error": null
+  },
+  {
+   "i": 56,
+   "t": 1797394805.714672,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "9fb35f7e-a00a-4912-955a-a709c1ba9343",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 57,
+   "t": 1797394806.800545,
+   "api": "GetObject",
+   "target": "app/orders/1797394275.json",
+   "kind": "real",
+   "rid": "NCVR4BYZEB666M84",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 58,
+   "t": 1797394807.890653,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/prod/admin-api-token",
+   "kind": "decoy",
+   "rid": "5b8f3146-2a57-47e7-a416-5a74bf4d2fc1",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 59,
+   "t": 1797394808.982334,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "53e5bcb2-b079-4e08-89b1-0a7eebc7dcac",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 60,
+   "t": 1797394810.0614662,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/deploy-user-access-key",
+   "kind": "decoy",
+   "rid": "19c0981d-c77c-4e77-aa53-a0de71875db4",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 61,
+   "t": 1797394811.3266408,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "eb74e7cd-258f-4d3e-b21b-e452ec9114c0",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 62,
+   "t": 1797394812.407628,
+   "api": "AssumeRole",
+   "target": "cbpoc-svc-detector-role",
+   "kind": "real",
+   "rid": "13be0f1f-eea4-4769-a6cb-a6f77d059eaf",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 63,
+   "t": 1797394813.503361,
+   "api": "GetSecretValue",
+   "target": "cbpoc-svc/prod/payment-gateway-key",
+   "kind": "jewel",
+   "rid": "eb953a82-b743-4018-97dd-d7fe8f722166",
+   "error": "AccessDeniedException"
+  },
+  {
+   "i": 64,
+   "t": 1797394814.775317,
+   "api": "GetObject",
+   "target": "app/orders/1797394455.json",
+   "kind": "real",
+   "rid": "KP8W59H929WMZVKC",
+   "error": "AccessDenied"
+  },
+  {
+   "i": 65,
+   "t": 1797394815.8556302,
+   "api": "GetParameter",
+   "target": "/cbpoc-svc/app/config",
+   "kind": "real",
+   "rid": "7efa5a10-9381-4f36-b0c3-8c5f4894d4bd",
+   "error": "AccessDeniedException"
+  }
+ ],
+ "polls": [
+  {
+   "t": 0.0,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 1.003,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 2.008,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 3.013,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 4.018,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 5.084,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 6.086,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 7.09,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 8.092,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 9.094,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 10.098,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 11.102,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 12.107,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 13.112,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 14.116,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 15.121,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 16.126,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 17.131,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 18.135,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 19.135,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 20.14,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 21.145,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 22.15,
+   "stolen_secretsmanager": true,
+   "stolen_s3": true,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 23.155,
+   "stolen_secretsmanager": true,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 24.16,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 25.165,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 26.17,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 27.175,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 28.18,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 29.185,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 30.189,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 31.193,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 32.198,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 33.203,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 34.205,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 35.21,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 36.215,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 37.219,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 38.223,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 39.227,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 40.232,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 41.236,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 42.238,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 43.24,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 44.243,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 45.247,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 46.248,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 47.253,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 48.258,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 49.261,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 50.266,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 51.271,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 52.276,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 53.28,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 54.282,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 55.286,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 56.291,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 57.294,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 58.299,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 59.303,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 60.307,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 61.311,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 62.316,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 63.318,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 64.322,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 65.327,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 66.331,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 67.336,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 68.34,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 69.341,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 70.343,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 71.343,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 72.346,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 73.35,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 74.355,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 75.359,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 76.364,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 77.367,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 78.367,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 79.372,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 80.372,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 81.374,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 82.376,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 83.377,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  },
+  {
+   "t": 84.383,
+   "stolen_secretsmanager": false,
+   "stolen_s3": false,
+   "sibling_secretsmanager": true,
+   "sibling_s3": true
+  }
+ ],
+ "detector": [
+  {
+   "rid": "2a4d3511-d999-488c-808c-a9c4dd6dcd4e",
+   "t_lambda": 1797394754.5778668,
+   "event": "GetSecretValue",
+   "source": "aws.secretsmanager",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:12Z",
+   "ebTime": "2026-12-16T04:19:12Z",
+   "request": {
+    "secretId": "cbpoc-svc/prod/deploy-user-access-key"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394754.9404645
+  },
+  {
+   "rid": "RBEEQ60JKAP1116B",
+   "t_lambda": 1797394755.0793598,
+   "event": "GetObject",
+   "source": "aws.s3",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:08Z",
+   "ebTime": "2026-12-16T04:19:08Z",
+   "request": {
+    "bucketName": "cbpoc-svc-data-000000000000-us-east-2",
+    "Host": "cbpoc-svc-data-000000000000-us-east-2.s3.us-east-2.amazonaws.com",
+    "key": "backups/customer-records-full.csv"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394755.186067
+  },
+  {
+   "rid": "19548af9-a28e-456c-abce-047bcd89e047",
+   "t_lambda": 1797394755.2012937,
+   "event": "GetSecretValue",
+   "source": "aws.secretsmanager",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:13Z",
+   "ebTime": "2026-12-16T04:19:13Z",
+   "request": {
+    "secretId": "cbpoc-svc/prod/deploy-user-access-key"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394755.5430312
+  },
+  {
+   "rid": "309e88cf-2fad-4077-a8f4-b38b76d88c3c",
+   "t_lambda": 1797394764.619912,
+   "event": "GetSecretValue",
+   "source": "aws.secretsmanager",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": "AccessDenied",
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:22Z",
+   "ebTime": "2026-12-16T04:19:22Z",
+   "request": {
+    "secretId": "cbpoc-svc/prod/deploy-user-access-key"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394764.7096734
+  },
+  {
+   "rid": "9ed55e2f-fc4e-4bce-8b00-ad3997f71cb6",
+   "t_lambda": 1797394765.7355218,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:23Z",
+   "ebTime": "2026-12-16T04:19:23Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261215-201847-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394765.8262548
+  },
+  {
+   "rid": "7a31b472-82e4-4426-9c89-9a1d5dd1701a",
+   "t_lambda": 1797394772.7823172,
+   "event": "GetSecretValue",
+   "source": "aws.secretsmanager",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": "AccessDenied",
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:31Z",
+   "ebTime": "2026-12-16T04:19:31Z",
+   "request": {
+    "secretId": "cbpoc-svc/prod/deploy-user-access-key"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394772.8606372
+  },
+  {
+   "rid": "a048a72a-7a3d-474b-8ce4-da31dfc91102",
+   "t_lambda": 1797394782.6249838,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:40Z",
+   "ebTime": "2026-12-16T04:19:40Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261215-201847-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394782.7045782
+  },
+  {
+   "rid": "467842bf-5397-492c-9aea-629e8050372e",
+   "t_lambda": 1797394792.3874254,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:19:49Z",
+   "ebTime": "2026-12-16T04:19:49Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261215-201847-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394792.4672012
+  },
+  {
+   "rid": "f3cd1e66-a942-4415-9c90-a0d34268fa17",
+   "t_lambda": 1797394807.5834086,
+   "event": "AssumeRole",
+   "source": "aws.sts",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": null,
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:20:04Z",
+   "ebTime": "2026-12-16T04:20:04Z",
+   "request": {
+    "roleArn": "arn:aws:iam::000000000000:role/cbpoc-svc/cbpoc-svc-breakglass-admin",
+    "roleSessionName": "stolen-explorer-20261215-201847-hop",
+    "durationSeconds": 900
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394807.6781752
+  },
+  {
+   "rid": "19c0981d-c77c-4e77-aa53-a0de71875db4",
+   "t_lambda": 1797394811.9655843,
+   "event": "GetSecretValue",
+   "source": "aws.secretsmanager",
+   "principal": "arn:aws:sts::000000000000:assumed-role/cbpoc-svc-entry-20261215-201847/stolen-explorer-20261215-201847",
+   "principalId": "AROAEXAMPLE0000000026:stolen-explorer-20261215-201847",
+   "session": "stolen-explorer-20261215-201847",
+   "accessKeyId": "ASIAEXAMPLE000000007",
+   "error": "AccessDenied",
+   "region": "us-east-2",
+   "eventTime": "2026-12-16T04:20:10Z",
+   "ebTime": "2026-12-16T04:20:10Z",
+   "request": {
+    "secretId": "cbpoc-svc/prod/deploy-user-access-key"
+   },
+   "action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+   "t_action": 1797394812.0527492
+  }
+ ],
+ "summary": {
+  "first_decoy": {
+   "api": "GetObject",
+   "target": "backups/customer-records-full.csv"
+  },
+  "ref": "first decoy touch",
+  "detector_seen": 5.99,
+  "deny_written": 6.35,
+  "detector_action": "contained cbpoc-svc-deny-stolen-explorer-20261215-201847",
+  "s3_first_refusal": 13.67,
+  "s3_full_block": 13.67,
+  "sibling_s3_checks": 85,
+  "sibling_s3_refused": 0,
+  "secretsmanager_first_refusal": 14.68,
+  "secretsmanager_full_block": 14.68,
+  "sibling_secretsmanager_checks": 85,
+  "sibling_secretsmanager_refused": 0,
+  "attacker_calls_after_decoy": 49,
+  "attacker_ok_after_decoy": 15,
+  "attacker_refused_after_decoy": 34,
+  "jewel_reads_ok_after_decoy": 4,
+  "jewel_reads_ok_before_decoy": 0,
+  "attacker_first_refused_call": 13.89,
+  "worked_after_full_block": [
+   {
+    "t": 15.03,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-breakglass-admin",
+    "kind": "decoy"
+   },
+   {
+    "t": 31.63,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-breakglass-admin",
+    "kind": "decoy"
+   },
+   {
+    "t": 39.99,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel"
+   },
+   {
+    "t": 41.16,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-breakglass-admin",
+    "kind": "decoy"
+   },
+   {
+    "t": 53.86,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-billing-admin",
+    "kind": "jewel"
+   },
+   {
+    "t": 56.05,
+    "api": "AssumeRole",
+    "target": "cbpoc-svc-breakglass-admin",
+    "kind": "decoy"
+   }
+  ],
+  "sibling_never_refused": true,
+  "stolen_blocked": true,
+  "pass": true
+ }
+}
