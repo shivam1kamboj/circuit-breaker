@@ -4,9 +4,9 @@
 
 When a stolen AWS session reads a decoy secret, Circuit Breaker blocks exactly that session, and the sessions it opened by switching roles. Colleagues using the same role keep working. One step undoes it.
 
-[![Watch the demo, 3 minutes, narrated](video/demo.jpg)](video/demo.mp4)
+[![Watch the demo, 3 minutes, narrated](video/demo.jpg)](https://shivam1kamboj.github.io/circuit-breaker/video/demo.mp4)
 
-*[Demo video](video/demo.mp4) (3 minutes, [subtitles](video/demo.srt)): an animation, a replay of a real AWS run, and the check of every number.*
+*[Demo video](https://shivam1kamboj.github.io/circuit-breaker/video/demo.mp4) (3 minutes, [subtitles](video/demo.srt)): an animation, a replay of a real AWS run, and the check of every number.*
 
 ## The problem
 
@@ -54,7 +54,7 @@ There is also a list of sessions that are never blocked, and an "ask first" mode
 
 | | Where to look |
 |---|---|
-| **Directing AI agents:** tickets, a quality gate, and a reviewer who never worked on the ticket | [HOW_IT_WAS_BUILT.md](HOW_IT_WAS_BUILT.md), [workflow video](video/workflow.mp4) (3 minutes) |
+| **Directing AI agents:** tickets, a quality gate, and a reviewer who never worked on the ticket | [HOW_IT_WAS_BUILT.md](HOW_IT_WAS_BUILT.md), [workflow video](https://shivam1kamboj.github.io/circuit-breaker/video/workflow.mp4) (3 minutes) |
 | **End to end:** from a model on paper to a measured demo on AWS | [step 1](notes/step1_miss_probability.md) → [step 4](notes/step4_autocontain.md) → [20 trials](notes/phase2_step3_trials.md) |
 | **Research practice from a physics PhD:** assumptions stated, controls run, corrections kept in the open | [a claim corrected by a control experiment](notes/expF_iam_on_s3_control.md), [proofs](notes/step2_evidence_and_race.md) |
 | **Evidence anyone can recompute** | [evidence/](evidence/README.md) |

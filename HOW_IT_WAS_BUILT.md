@@ -2,9 +2,9 @@
 
 My role is to decide the problem and then set up the workflow for it. I start from a board that has tickets for the AI tools to work on. I also create independent reviewers, so that no tool checks its own work. When a task is done, I ask for a brief and review the results and their interpretation. The AI tools (Claude Code and Google Antigravity) wrote much of the code.
 
-[![Watch the workflow, 3 minutes, narrated](video/workflow.jpg)](video/workflow.mp4)
+[![Watch the workflow, 3 minutes, narrated](video/workflow.jpg)](https://shivam1kamboj.github.io/circuit-breaker/video/workflow.mp4)
 
-*[Workflow video](video/workflow.mp4) (3 minutes, [subtitles](video/workflow.srt))*
+*[Workflow video](https://shivam1kamboj.github.io/circuit-breaker/video/workflow.mp4) (3 minutes, [subtitles](video/workflow.srt))*
 
 I call this workflow **Triple Point**. It can be installed in any project from [github.com/shivam1kamboj/triple-point](https://github.com/shivam1kamboj/triple-point).
 
