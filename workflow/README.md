@@ -1,6 +1,6 @@
 # The workflow, as files
 
-The files as they were used in this project. The story is in [HOW_IT_WAS_BUILT.md](../HOW_IT_WAS_BUILT.md). To use the workflow yourself, install the general version, [Triple Point](https://github.com/shivam1kamboj/triple-point).
+The files as they were used in this project. The automatic gate check in board.py was added after the first release. The story is in [HOW_IT_WAS_BUILT.md](../HOW_IT_WAS_BUILT.md). To use the workflow yourself, install the general version, [Triple Point](https://github.com/shivam1kamboj/triple-point).
 
 - `control/tools/board.py`: the board. Tickets are text files; this script is the only thing that changes their status, so every tool follows the same rules.
 - `control/tools/test_board.py`: its tests.

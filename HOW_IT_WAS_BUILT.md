@@ -18,7 +18,7 @@ A small script keeps the rules of the board. For example, a runner can hold only
 
 ## The gate
 
-The review is only available after the gate is green. The gate is one command that runs all the tests. It also recomputes every stated number from the raw records and checks that they match. In this copy, the same checks run on every push ([checks.yml](.github/workflows/checks.yml)).
+The rule is that a review starts only after the gate is green. During this project the board tool did not enforce this rule. The reviewer ran the gate again on the exact commit. The gate is one command that runs all the tests. It also recomputes every stated number from the raw records and checks that they match. In this copy, the same checks run on every push ([checks.yml](.github/workflows/checks.yml)).
 
 ## One example: ticket T-002
 
@@ -41,7 +41,7 @@ real = [a for a in chased if not a.startswith('chased 0')]
 print(len(chased), 'entries,', len(real), 'real')"
 ```
 
-It prints `181 entries, 2 real`. The ticket with both reviews is in [workflow/](workflow/README.md). One run is not enough to state a typical time, so 19 more trials followed ([the 20 trials](notes/phase2_step3_trials.md)).
+It prints `181 entries, 2 real`. The ticket with both reviews is in [workflow/](workflow/README.md). One run is not enough to state a typical time, so the full study has 20 trials ([the 20 trials](notes/phase2_step3_trials.md)).
 
 ## What I learned
 

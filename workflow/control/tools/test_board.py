@@ -4,6 +4,7 @@ Kept out of tests/ on purpose: the product's test count stays the product's.
 """
 
 import importlib.util
+import types
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,24 @@ import pytest
 spec = importlib.util.spec_from_file_location("board", Path(__file__).with_name("board.py"))
 board = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(board)
+real_run_gate = board.run_gate
+
+
+@pytest.fixture(autouse=True)
+def gate(monkeypatch):
+    """A stand-in for the slow gate. A commit in gate.red is red; gate.meanwhile() runs while the "gate" runs."""
+    g = types.SimpleNamespace(red=set(), ran=[], meanwhile=None)
+
+    def fake(root, commit):
+        assert not board.lock_path(root).exists(), "the gate must not run inside the board lock"
+        g.ran.append(commit)
+        if g.meanwhile:
+            g.meanwhile()
+        if commit in g.red or commit == board.NONE:
+            raise SystemExit(f"the gate is RED on {commit}; nothing was changed")
+
+    monkeypatch.setattr(board, "run_gate", fake)
+    return g
 
 
 def ticket(root, tid, status="ready", hat="builder", aws="no", depends="-", owner="-",
@@ -267,3 +286,85 @@ def test_only_the_owner_changes_a_plan_and_only_before_work_starts(tmp_path, mon
     run(tmp_path, monkeypatch, "claim", "T-002", "--runner", "claude")
     with pytest.raises(SystemExit):  # work has started
         run(tmp_path, monkeypatch, "set", "T-002", "--runner", "chat", "--priority", "1", "--note", "x")
+
+
+def refused(root, monkeypatch, tid, *argv):
+    """The command stops and the ticket file is byte for byte the same."""
+    f = root / "control" / "tickets" / f"{tid}-x.md"
+    was = f.read_bytes()
+    with pytest.raises(SystemExit) as e:
+        run(root, monkeypatch, *argv)
+    assert f.read_bytes() == was
+    return str(e.value)
+
+
+def test_red_gate_refuses_review(tmp_path, monkeypatch, gate):
+    ticket(tmp_path, "T-001", status="doing", owner="claude", built_by="claude")
+    gate.red.add("bad1234")
+    assert "RED on bad1234" in refused(tmp_path, monkeypatch, "T-001", "move", "T-001", "review", "--runner", "claude",
+                                       "--commit", "bad1234")
+    run(tmp_path, monkeypatch, "move", "T-001", "review", "--runner", "claude", "--commit", "abc1234", "--note", "x")
+    t = status(tmp_path, "T-001")
+    assert (t["status"], t["commit"]) == ("review", "abc1234") and "[claude] gate GREEN on abc1234" in t.body
+
+
+def test_red_gate_refuses_done(tmp_path, monkeypatch, gate):
+    ticket(tmp_path, "T-001", status="review", built_by="claude", commit="bad1234")
+    ticket(tmp_path, "T-002", status="review", built_by="claude")  # no commit recorded: nothing to check
+    gate.red.add("bad1234")
+    for who in ("antigravity", "shivam"):
+        assert "RED" in refused(tmp_path, monkeypatch, "T-001", "move", "T-001", "done", "--runner", who, "--note", "PASS")
+        refused(tmp_path, monkeypatch, "T-002", "move", "T-002", "done", "--runner", who, "--note", "PASS")
+    run(tmp_path, monkeypatch, "move", "T-001", "ready", "--runner", "antigravity", "--note", "CHANGES: gate red")
+    assert status(tmp_path, "T-001")["status"] == "ready"  # sending work back needs no gate
+
+
+def test_red_gate_refuses_a_new_commit_in_review(tmp_path, monkeypatch, gate):
+    ticket(tmp_path, "T-001", status="review", built_by="claude", commit="abc1234")
+    ticket(tmp_path, "T-002", status="done", built_by="claude", reviewer="codex", commit="abc1234")
+    gate.red.add("bad1234")
+    refused(tmp_path, monkeypatch, "T-001", "note", "T-001", "--runner", "claude", "--commit", "bad1234")
+    refused(tmp_path, monkeypatch, "T-002", "note", "T-002", "--runner", "claude", "--commit", "bad1234")
+    run(tmp_path, monkeypatch, "note", "T-001", "--runner", "claude", "--commit", "def5678")
+    t = status(tmp_path, "T-001")
+    assert t["commit"] == "def5678" and "gate GREEN on def5678" in t.body
+
+
+def test_owner_closes_a_blocked_ticket_without_the_gate(tmp_path, monkeypatch, gate):
+    ticket(tmp_path, "T-001", status="blocked", built_by="claude", reviewer="codex", commit="bad1234")
+    gate.red.add("bad1234")
+    run(tmp_path, monkeypatch, "move", "T-001", "done", "--runner", "shivam", "--note", "accept")
+    assert gate.ran == [] and "the owner accepted it without a gate check" in status(tmp_path, "T-001").body
+
+
+def test_a_move_that_breaks_a_rule_never_starts_the_gate(tmp_path, monkeypatch, gate):
+    ticket(tmp_path, "T-001", status="review", built_by="claude", commit="abc1234")
+    refused(tmp_path, monkeypatch, "T-001", "move", "T-001", "done", "--runner", "claude", "--note", "PASS")
+    assert gate.ran == []
+
+
+def test_a_ticket_that_changed_while_the_gate_ran_is_left_alone(tmp_path, monkeypatch, gate):
+    ticket(tmp_path, "T-001", status="review", built_by="claude", commit="abc1234")
+    f = tmp_path / "control" / "tickets" / "T-001-x.md"
+    for old, new in (("commit: abc1234", "commit: def5678"), ("owner: -", "owner: codex"), ("status: review", "status: blocked")):
+        ticket(tmp_path, "T-001", status="review", built_by="claude", commit="abc1234")
+        changed = f.read_text().replace(old, new)
+        gate.meanwhile = lambda: f.write_text(changed)
+        for argv in (("move", "T-001", "done", "--runner", "antigravity", "--note", "PASS"),
+                     ("note", "T-001", "--runner", "claude", "--commit", "aaa1111")):
+            ticket(tmp_path, "T-001", status="review", built_by="claude", commit="abc1234")
+            with pytest.raises(SystemExit, match="changed while the gate ran"):
+                run(tmp_path, monkeypatch, *argv)
+            assert f.read_text() == changed
+
+
+def test_the_real_gate_command(tmp_path, capsys):
+    """The one place the real call runs, with a small gate.sh: exit code 0 is green, anything else is red."""
+    d = tmp_path / "control" / "tools"
+    d.mkdir(parents=True)
+    (d / "gate.sh").write_text('echo "args: $*"; [ "$2" = abc1234 ]\n')
+    real_run_gate(tmp_path, "abc1234")
+    for commit in ("bad1234", "-"):
+        with pytest.raises(SystemExit):
+            real_run_gate(tmp_path, commit)
+    assert "args: --commit bad1234" in capsys.readouterr().out

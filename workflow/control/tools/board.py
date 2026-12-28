@@ -22,6 +22,9 @@ Rules it enforces:
   * the reviewer of a ticket is never a runner that worked on it (built_by lists every builder);
   * only the owner (shivam, or chat acting for him) moves backlog -> ready, or anything -> backlog;
   * a ticket can't start before the tickets it depends on are done;
+  * the gate must be green on the recorded commit before a ticket enters review, before it is done, and
+    before a new commit replaces the one in review. This script runs gate.sh itself (a minute or two, outside
+    the lock); only the owner can close a ticket without it, from blocked;
   * at most MAX_ROUNDS (2) reviews may send a ticket back; after that the reviewer moves it to
     blocked and Shivam decides (blocked -> ready to fix again, or blocked -> done to accept).
 
@@ -231,6 +234,33 @@ def commit_ok(root, c):
         return False
     r = subprocess.run(["git", "-C", str(root), "cat-file", "-e", c + "^{commit}"], capture_output=True)
     return r.returncode == 0 or not (root / ".git").exists()
+
+
+def run_gate(root, commit):
+    """Run gate.sh on exactly this commit; stop here if it is red. Never call this while holding BoardLock:
+    it takes longer than the 60 s after which another runner treats the lock as stale."""
+    if commit == NONE:
+        sys.exit("no commit is recorded, so the gate has nothing to check")
+    print(f"running the gate on {commit} (a minute or two) ...", flush=True)
+    try:
+        p = subprocess.run(["bash", str(root / "control" / "tools" / "gate.sh"), "--commit", commit], cwd=root,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           encoding="utf-8", errors="replace")
+    except OSError as e:
+        sys.exit(f"the gate could not run ({e}); nothing was changed")
+    if p.returncode != 0:
+        print("\n".join(p.stdout.splitlines()[-30:]))
+        sys.exit(f"the gate is RED on {commit}; nothing was changed")
+
+
+def ticket_state(t):
+    return t["status"], t["owner"], t["commit"]
+
+
+def still_unchanged(t, before):
+    """The gate ran without the lock, so another runner may have changed the ticket meanwhile."""
+    if ticket_state(t) != before:
+        sys.exit(f"{t.id} changed while the gate ran; look at it and try again")
 
 
 def aws_holder(tickets):
@@ -447,58 +477,76 @@ def cmd_claim(root, args):
     return 0
 
 
+def apply_move(root, tickets, args):
+    """Check the rules and change the ticket in memory. cmd_move saves it."""
+    r, to = need_runner(args.runner), args.status
+    t = find(tickets, args.id)
+    frm = t["status"]
+    owner_act = r in OWNERS
+    ok = False
+    if args.commit:
+        if not commit_ok(root, args.commit):
+            sys.exit(f"{args.commit} is not a commit in this repo")
+        t["commit"] = args.commit
+    if frm == "doing" and t["owner"] == r and to in ("review", "ready", "blocked"):
+        if to == "review" and t["commit"] == NONE:
+            sys.exit("give --commit <hash>: the reviewer checks exactly that commit")
+        if to == "ready" and not args.note:
+            sys.exit("moving back to ready needs a --note handoff (what is done, what is next)")
+        ok = True
+    elif frm == "review" and to in ("done", "ready", "blocked"):
+        if r in t.builders:
+            sys.exit(f"{r} worked on {t.id}; the verdict must come from another runner or Shivam")
+        if t["owner"] not in (NONE, r) and not owner_act:
+            sys.exit(f"{t['owner']} is reviewing {t.id}")
+        if not args.note:
+            sys.exit("a review verdict needs --note (PASS and what was checked, or the findings)")
+        rounds = t.body.count("] review -> ready")
+        if to == "ready" and rounds >= MAX_ROUNDS and not owner_act:
+            sys.exit(f"{t.id} has had {rounds} review rounds already; move it to blocked with --note "
+                     "(open findings and the builder's answers, one line each) so Shivam decides")
+        t["reviewer"] = r
+        ok = True
+    elif frm == "blocked" and to == "ready" and (t["owner"] in (NONE, r) or owner_act):
+        ok = True
+    elif frm == "blocked" and to == "done" and owner_act:
+        if not args.note:
+            sys.exit("closing a blocked ticket needs --note (Shivam's decision)")
+        ok = True
+    elif owner_act and (to == "backlog" or (frm == "backlog" and to == "ready")):
+        ok = True
+    if not ok:
+        sys.exit(f"{r} can't move {t.id} from {frm} to {to}" +
+                 ("" if owner_act else " (approvals are Shivam's: backlog <-> ready)"))
+    if to in ("review", "ready", "backlog", "done") or (frm == "review" and to == "blocked"):
+        t["owner"] = NONE
+    if to == "ready" and (frm == "review" or (frm == "blocked" and t["reviewer"] != NONE)):
+        t["reviewer"] = NONE  # changes requested; the next review starts fresh
+        t["commit"] = NONE    # the fix gets a new commit
+    t["status"] = to
+    return t, frm
+
+
 def cmd_move(root, args):
     r = need_runner(args.runner)
     to = args.status
     if to not in STATUSES:
         sys.exit(f"status must be one of {STATUSES}")
+    tickets = load(root)
+    before = ticket_state(find(tickets, args.id))
+    t, frm = apply_move(root, tickets, args)  # a move that breaks a rule stops here, before the slow gate
+    gated = to == "review" or (frm == "review" and to == "done")
+    if gated:
+        run_gate(root, t["commit"])
     with BoardLock(root):
         tickets = load(root)
-        t = find(tickets, args.id)
-        frm = t["status"]
-        owner_act = r in OWNERS
-        ok = False
-        if args.commit:
-            if not commit_ok(root, args.commit):
-                sys.exit(f"{args.commit} is not a commit in this repo")
-            t["commit"] = args.commit
-        if frm == "doing" and t["owner"] == r and to in ("review", "ready", "blocked"):
-            if to == "review" and t["commit"] == NONE:
-                sys.exit("give --commit <hash>: the reviewer checks exactly that commit")
-            if to == "ready" and not args.note:
-                sys.exit("moving back to ready needs a --note handoff (what is done, what is next)")
-            ok = True
-        elif frm == "review" and to in ("done", "ready", "blocked"):
-            if r in t.builders:
-                sys.exit(f"{r} worked on {t.id}; the verdict must come from another runner or Shivam")
-            if t["owner"] not in (NONE, r) and not owner_act:
-                sys.exit(f"{t['owner']} is reviewing {t.id}")
-            if not args.note:
-                sys.exit("a review verdict needs --note (PASS and what was checked, or the findings)")
-            rounds = t.body.count("] review -> ready")
-            if to == "ready" and rounds >= MAX_ROUNDS and not owner_act:
-                sys.exit(f"{t.id} has had {rounds} review rounds already; move it to blocked with --note "
-                         "(open findings and the builder's answers, one line each) so Shivam decides")
-            t["reviewer"] = r
-            ok = True
-        elif frm == "blocked" and to == "ready" and (t["owner"] in (NONE, r) or owner_act):
-            ok = True
-        elif frm == "blocked" and to == "done" and owner_act:
-            if not args.note:
-                sys.exit("closing a blocked ticket needs --note (Shivam's decision)")
-            ok = True
-        elif owner_act and (to == "backlog" or (frm == "backlog" and to == "ready")):
-            ok = True
-        if not ok:
-            sys.exit(f"{r} can't move {t.id} from {frm} to {to}" +
-                     ("" if owner_act else " (approvals are Shivam's: backlog <-> ready)"))
-        if to in ("review", "ready", "backlog", "done") or (frm == "review" and to == "blocked"):
-            t["owner"] = NONE
-        if to == "ready" and (frm == "review" or (frm == "blocked" and t["reviewer"] != NONE)):
-            t["reviewer"] = NONE  # changes requested; the next review starts fresh
-            t["commit"] = NONE    # the fix gets a new commit
-        t["status"] = to
+        still_unchanged(find(tickets, args.id), before)
+        t, frm = apply_move(root, tickets, args)
+        if gated:
+            t.log(r, f"gate GREEN on {t['commit']}")
         msg = f"{frm} -> {to}" + (" (AWS lease released)" if t.aws and frm == "doing" else "")
+        if frm == "blocked" and to == "done":
+            msg += " (the owner accepted it without a gate check)"
         t.log(r, msg + (f": {args.note}" if args.note else ""))
         t.save()
         write_board(root, tickets)
@@ -506,19 +554,33 @@ def cmd_move(root, args):
     return 0
 
 
+def apply_commit(root, t, args):
+    if args.runner not in t.builders:
+        sys.exit(f"only a builder of {t.id} records its commit")
+    if t["status"] not in ("doing", "review"):
+        sys.exit(f"{t.id} is {t['status']}; a commit is recorded only while a ticket is in doing or review")
+    if not commit_ok(root, args.commit):
+        sys.exit(f"{args.commit} is not a commit in this repo")
+    t["commit"] = args.commit
+
+
 def cmd_note(root, args):
     r = need_runner(args.runner)
     if not args.note and not args.commit:
         sys.exit("give --note or --commit")
+    t = find(load(root), args.id)
+    before = ticket_state(t)
+    gated = bool(args.commit) and t["status"] == "review"
+    if gated:
+        apply_commit(root, t, args)
+        run_gate(root, args.commit)
     with BoardLock(root):
-        tickets = load(root)
-        t = find(tickets, args.id)
+        t = find(load(root), args.id)
         if args.commit:
-            if r not in t.builders:
-                sys.exit(f"only a builder of {t.id} records its commit")
-            if not commit_ok(root, args.commit):
-                sys.exit(f"{args.commit} is not a commit in this repo")
-            t["commit"] = args.commit
+            still_unchanged(t, before)
+            apply_commit(root, t, args)
+        if gated:
+            t.log(r, f"gate GREEN on {args.commit}")
         t.log(r, args.note or f"commit {args.commit}")
         t.save()
     print(f"noted on {t.id}")
